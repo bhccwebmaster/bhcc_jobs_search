@@ -1,0 +1,9 @@
+langcode: en
+status: true
+dependencies: {  }
+id: tribepad
+label: Tribepad
+endpoint: 'https://recruitment.orbispartnership.co.uk'
+wsconnector: WSConnectorSimpleHTTP
+languagehandling: null
+settings: null

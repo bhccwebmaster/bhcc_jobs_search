@@ -1,0 +1,140 @@
+<div class="jobs-wrapper">
+	<div class="breadcrumb-container">
+	  <nav class="breadcrumb-block">
+		<span class="breadcrumb-prefix">You are here:</span>
+		<ol class="breadcrumb-list">
+			<li><a href="/">Home</a></li>
+			<li>Jobs</li>
+		</ol>
+	  </nav>
+	</div>
+	<header class="headers key">
+		<h1 class="bhcc-underline">Job details</h1>
+		<div class="subheader">Find out more and apply for this position below</div>
+	</header>
+
+
+	<div class="row"><!-- JOBS SEARCH  -->
+		<section class="col-sm-8 clearfix job-details">
+			{% if returned == true %}
+				<h2>{{title}}</h2>
+				<p class="job-details--posted">Posted on {{posteddate}}</p>
+				<div class="row">
+					<div class="col-md-7">
+						<ul class="icon-list">
+						{% if directorate != 'BHCC: External' %}
+							<li><span class="fas fa-users"><span class="sr-only">Directorate</span></span>{{directorate}}</li>
+						{% endif %}			
+							<li><span class="fas fa-map-marker-alt"><span class="sr-only">Location</span></span>{{location}}</li>
+							<li><span class="fas fa-pound-sign"><span class="sr-only">Salary</span></span>{{salary}}</li>
+							<li><span class="fas fa-clock"><span class="sr-only">Contract</span></span>{{contract}}</li>
+						{% if jobexpired == 'expired' %}
+							<li><span class="fas fa-calendar-alt"><span class="sr-only">Closing Date</span></span><strong class="job-expired">This vacancy has closed</strong></li>
+						{% elseif closingdate %}
+							<li><span class="fas fa-calendar-alt"><span class="sr-only">Closing Date</span></span>Apply by {{closingdate}}</li>
+						{% endif %}
+						</ul>
+					</div>
+					<div class="col-md-5">
+						{% if hideapply != 'hide' %}
+							<a href="https://recruitment.orbispartnership.co.uk/members/index.php?j={{jobID}}" class="button form-submit btn-external" target="_blank" rel="external noopener noreferrer" aria-label="Opens in new window"><span>Apply</span></a>
+						{% endif %}						
+					</div>
+				</div>
+				<div id="map-wrapper">
+					<div id="map" style="height: 170px;" class="ol-map-small"></div>
+				</div>
+				<p id="resize-map"><span class="fas fa-expand-arrows-alt"></span> <button>Larger map</button></p>
+				<div class="job-details--summary">
+					<table class="simple col2-r">
+						<thead>
+							<tr>
+								<th colspan="2">Job Summary</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>Job reference</td>
+								<td>{{reference}}</td>
+							</tr>
+							<tr>
+								<td>Positions available</td>
+								<td>{{positions}}</td>
+							</tr>
+							<tr>
+								<td>Working hours</td>
+								<td>{{hours}}</td>
+							</tr>
+							{% if jobexpired == 'expired' %}
+							<tr>
+								<td>Closing date</td>
+								<td><strong class="job-expired">This vacancy has closed</strong></td>
+							</tr>
+							{% elseif closingdate %}
+							<tr>
+								<td>Closing date</td>
+								<td>{{closingdate}}</td>
+							</tr>
+							{% endif %}
+							<tr>
+								<td>Job category</td>
+								<td>{{category}}</td>
+							</tr>
+							<tr>
+								<td>Organisation</td>
+								<td>{{organisation}}</td>
+							</tr>
+							{% if directorate == 'BHCC: External' %}
+							<tr>
+								<td>Directorate</td>
+								<td>{{directorate}}</td>
+							</tr>
+							{% endif %}		
+						</tbody>
+					</table>
+				</div>
+				<div class="row">
+					<div class="col-sm-10">
+						<h3>Job introduction</h3> 
+						<p>{{package}}</p>
+						<h3>About the role</h3> 
+						<p>{{introduction}}</p>
+						<h3>Additional information</h3> 
+						<p>{{additionalinfo}}</p>
+						<h3>Company information</h3>
+						<p>{{companyinfo}}</p>
+						{% if files %}
+							<h3>Files</h3>
+							<ul>
+							{% for file in files %}
+								<li><a href="{{file.url}}" target="_blank">{{file.filename}}</a></li>
+							{% endfor %}
+							</ul>
+						{% endif %}
+						{% if logo %}
+						<p><img src="{{logo}}" alt="directorate logo"></p>
+						{% endif %}
+						<p><img src="/{{modulepath}}/img/logos-for-jobs-page-update.jpg" alt="Living Wage Employer logo, Armed Forces Covenant logo, Equality Framework for Local Government Logo, Disability Confident Employer logo"></p>
+						<div class="action-link-container">
+							<a href="javascript:void(0);" onclick="window.print();return false;" class="action-link action-link--print">Print this page</a>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-sm-5">
+						{% if hideapply != 'hide' %}
+							<a href="https://recruitment.orbispartnership.co.uk/members/index.php?j={{jobID}}" class="button form-submit btn-next"><span>Apply</span></a>
+						{% endif %}		
+					</div>
+					<div class="col-sm-5">
+					</div>
+				</div>
+			{% else %}
+				<p>{{error}}</p>
+			{% endif %}
+		</section>
+		<aside class="col-sm-4 sidebar">
+			{{ form }}
+		</aside>
+	</div><!-- /JOBS SEARCH  -->
+</div>

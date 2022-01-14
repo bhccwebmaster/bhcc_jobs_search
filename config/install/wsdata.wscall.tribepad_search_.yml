@@ -1,0 +1,14 @@
+langcode: en
+status: true
+dependencies: {  }
+id: tribepad_search_
+label: 'Tribepad Search'
+wsserver: tribepad
+wsdecoder: WSDecoderXML
+wsencoder: WSEncoderString
+options:
+  tribepad:
+    path: '/members/oauth/api/job/search.xml?appid=29D9A03A47602F15FCFE6B1F34051D2E4BAD82F7&token=2F1FBFF699C6758B2A33181427627A300241CB82[queries]'
+    method: get
+    expires: ''
+    headers: null

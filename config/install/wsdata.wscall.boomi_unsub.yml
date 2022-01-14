@@ -1,0 +1,17 @@
+langcode: en
+status: true
+dependencies: {  }
+id: boomi_unsub
+label: 'Boomi Unsub'
+wsserver: boomi
+wsdecoder: WSDecoderJSON
+wsencoder: WSEncoderString
+options:
+  boomi:
+    path: /ws/simple/deleteFrom_JOB_ALERTS
+    method: put
+    expires: ''
+    headers:
+      -
+        key_0: Authorization
+        value_0: 'Basic -'

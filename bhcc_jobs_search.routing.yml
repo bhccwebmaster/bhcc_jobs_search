@@ -1,0 +1,59 @@
+bhcc_jobs_search.searchpage:
+  path: '/jobs/search'
+  defaults:
+    _controller: '\Drupal\bhcc_jobs_search\Controller\SearchPage::content'
+    _title: 'Search for jobs'
+  requirements:
+    _permission: 'access content'
+bhcc_jobs_search.openvacancies:
+  path: '/jobs/open-vacancies'
+  defaults:
+    _controller: '\Drupal\bhcc_jobs_search\Controller\OpenVacancies::content'
+    _title: 'Open Vacancies'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: 'TRUE'
+bhcc_jobs_search.jobdetails:
+  path: '/jobs/job-details'
+  defaults:
+    _controller: '\Drupal\bhcc_jobs_search\Controller\JobDetails::content'
+    _title: 'Job Details'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: 'TRUE'
+bhcc_jobs_search.redeployment_searchpage:
+  path: '/jobs/redeployment-search'
+  defaults:
+    _controller: '\Drupal\bhcc_jobs_search\Controller\RedeploymentSearch::content'
+    _title: 'Search for redeployment jobs'
+  requirements:
+    _permission: 'access content'
+bhcc_jobs_search.redeployment_openvacancies:
+  path: '/jobs/redeployment-vacancies'
+  defaults:
+    _controller: '\Drupal\bhcc_jobs_search\Controller\RedeploymentVacancies::content'
+    _title: 'Open Redeployment Vacancies'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: 'TRUE'
+bhcc_jobs_search.jobalertunsubscribe:
+  path: '/jobs/unsubscribe'
+  defaults:
+    _controller: '\Drupal\bhcc_jobs_search\Controller\JobAlertUnsubscribe::content'
+    _title: 'Unsubscribe from Job Alerts'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: 'TRUE'
+bhcc_jobs_search.schoolsvacancybulletin:
+  path: '/jobs/schools-vacancies'
+  defaults:
+    _controller: '\Drupal\bhcc_jobs_search\Controller\SchoolsVacancyBulletin::content'
+    _title: 'Schools Vacancy Bulletin'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: 'TRUE'

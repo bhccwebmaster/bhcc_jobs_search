@@ -1,0 +1,61 @@
+<div class="jobs-wrapper">
+	<div class="breadcrumb-container">
+	  <nav class="breadcrumb-block">
+		<span class="breadcrumb-prefix">You are here:</span>
+		<ol class="breadcrumb-list">
+			<li><a href="/">Home</a></li>
+			<li>Jobs</li>
+		</ol>
+	  </nav>
+    </div>
+	<header class="headers key">
+		<h1 class="bhcc-underline">{{title}}</h1>
+		<p class="subheader">Job opportunities at Brighton & Hove City Council, including vacancies in social work and education.</p>
+	</header>
+
+	
+	<div class="row">
+		<section class="col-sm-8">
+			{% if jobsfound %}
+				{% if jobsfound == 'Error' %}
+				  <p class="bhcc-alert bhcc-alert-warning"><strong>There is an issue with the jobs search, please try again later.</strong></p>
+				{% elseif jobsfound == 'Zero' %}
+				  <div class="jobs-wrapper--results-header"><span>0 results</span> matched your search criteria</div>
+				{% elseif jobsfound == 1 %}
+				  <div class="jobs-wrapper--results-header"><span>{{jobsfound}} result</span> matched your search criteria</div>
+				{% elseif jobsfound > 1 %}
+				  <div class="jobs-wrapper--results-header"><span>{{jobsfound}} results</span> matched your search criteria</div>
+				{% endif %}
+			{% endif %}
+			{% if results %}
+				{% for result in results %}
+					<article class="directory-result clearfix">
+						<h2><a href="/jobs/job-details?job_id={{result.job_id}}">{{result.job_title}}</a></h2>
+						<ul>
+						{% if result.directorate != 'BHCC: External' %}
+						  <li><span class="fas fa-users"><span class="sr-only">Directorate</span></span>{{result.directorate}}</li>
+						{% endif %}
+						  <li><span class="fas fa-map-marker-alt"><span class="sr-only">Location</span></span>{{result.location}}</li>
+						  <li><span class="fas fa-pound-sign"><span class="sr-only">Salary</span></span>{{result.salary}}</li>
+						  <li><span class="fas fa-clock"><span class="sr-only">Contract</span></span>{{result.contract}}</li>
+						{% if result.apply %}
+						  <li><span class="fas fa-calendar-alt"><span class="sr-only">Apply by</span></span>Apply by {{result.apply}}</li>
+						{% endif %}
+						</ul>
+					</article>
+				{% endfor %}
+			{% endif %}
+			{% if pagination %}
+			  <ul class="pagination">
+			  {% for links in pagination %}
+				<li class="{{links.class}}"><a href="{{links.href}}">{{links.value}}</a></li>
+			  {% endfor %}
+			  </ul>
+			{% endif %}
+		</section>
+		<aside class="col-sm-4 sidebar">
+			{{form}}
+		    {{alertform}}
+		</aside>
+	</div>
+</div>

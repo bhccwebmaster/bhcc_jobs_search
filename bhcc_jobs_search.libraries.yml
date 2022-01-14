@@ -1,0 +1,13 @@
+jobs_search_style:
+  version: 1.x
+  css:
+    component:
+      css/jobs-print.css: { media: print }
+      css/ol.css: {}
+  js:
+    js/ol.js: {}
+    js/maps.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+    - core/drupalSettings

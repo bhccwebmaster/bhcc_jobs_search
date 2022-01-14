@@ -1,0 +1,17 @@
+langcode: en
+status: true
+dependencies: {  }
+id: boomi_insert
+label: 'Boomi Insert'
+wsserver: boomi
+wsdecoder: WSDecoderJSON
+wsencoder: WSEncoderString
+options:
+  boomi:
+    path: /ws/simple/createINSERTto_JOB_ALERTS
+    method: post
+    expires: ''
+    headers:
+      -
+        key_0: Authorization
+        value_0: 'Basic -'

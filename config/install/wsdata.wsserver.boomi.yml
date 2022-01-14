@@ -1,0 +1,9 @@
+langcode: en
+status: true
+dependencies: {  }
+id: boomi
+label: Boomi
+endpoint: 'https://lima.brighton-hove.gov.uk'
+wsconnector: WSConnectorSimpleHTTP
+languagehandling: null
+settings: null
