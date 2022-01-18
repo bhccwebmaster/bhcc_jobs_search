@@ -12,11 +12,11 @@ use Drupal\Core\Render\Markup;
 class RedeploymentVacancies extends ControllerBase {
 
   public function content() {
- 
+
     // Retrieve queries from URL and send to TribePad API
 	$build_query = http_build_query($_GET) . "\n";
 	$wsqueries = '&include_custom_fields=1&region_id=56&view_mode[0]=1&view_mode[1]=3&' . $build_query;
-	
+
     // Retrieve wsdata service
     $wsdata = \Drupal::service('wsdata');
 
@@ -28,10 +28,10 @@ class RedeploymentVacancies extends ControllerBase {
 
     // Create array that will contain the results of the search
     $ws_search_result_array = Array();
-	
+
 	// Create array that will contain the pagination links
 	$pgn_links = Array();
-	
+
     //If the webservice has run, return results.
     if($ws_search) {
 
@@ -43,7 +43,7 @@ class RedeploymentVacancies extends ControllerBase {
 
       // If jobs are returned, extract data as tokens for template
 	  if($ws_search_total_jobs) {
-		  
+
 	    // Array data structure is different for single and multiple jobs
 		if($ws_search['jobs']['job']['0']) {
 		  $ws_search_jobs = $ws_search['jobs']['job'];
@@ -52,9 +52,9 @@ class RedeploymentVacancies extends ControllerBase {
 		} else {
 		  $ws_search_jobs = $ws_search['jobs'];
 		  // Return one job found message
-		  $ws_search_result = $ws_search_total_jobs; 
-		}	
-		
+		  $ws_search_result = $ws_search_total_jobs;
+		}
+
 		// Iterate over results regardless of number
         foreach ($ws_search_jobs as $value) {
 		  $process_apply_date = '';
@@ -72,51 +72,51 @@ class RedeploymentVacancies extends ControllerBase {
             'apply' => $process_apply_date,
             'posted' => date_format(date_create($value['open_date']), "j F Y")
 		  );
-        };		
-	  }  
+        };
+	  }
 	  // If zero jobs are returned, display no jobs found message
 	  elseif($ws_search_total_jobs == 0) {
         $ws_search_result = 'Zero';
-      }  
+      }
 	  // If the web service doesn't return a jobs number, display an error message
 	  else {
         $ws_search_result = 'Error';
       }
 
-    } 
+    }
     // If the web service returns no data, display an error message
     else {
       $ws_search_result = 'Error';
     }
 
     //Pagination
-	 
+
     // Only run if there are jobs
     if($ws_search_total_jobs) {
-  
+
       // Retrieve total number of jobs
 	  $pgn_results = $ws_search_total_jobs;
 
-      // Retrieve job limit per page, default to 10 if none is set		
-	  if ($_GET['num']) {
+      // Retrieve job limit per page, default to 10 if none is set
+	  if (isset($_GET['num'])) {
 	    $pgn_num = $_GET['num'];
 	  } else {
 	    $pgn_num = 10;
 	  }
-  
+
       // Retrieve page number, default to 1 if none is set
-	  if ($_GET['pageNum']) {
+	  if (isset($_GET['pageNum'])) {
 	    $pgn_pageNum = $_GET['pageNum'];
 	  } else {
-	    $pgn_pageNum = 1;	
+	    $pgn_pageNum = 1;
 	  }
-	
+
       // Calculate total number of pagination links by dividing results by job limit per page and rounding up
 	  $pgn_page_total = ceil($pgn_results/$pgn_num);
-	
+
       // Only run if the number of page links is greater than one
 	  if($pgn_page_total > 1) {
-		  
+
 		// Create a first button
 		$pgn_first_get = $_GET;
 		$pgn_first_get['pageNum'] = 1;
@@ -125,8 +125,8 @@ class RedeploymentVacancies extends ControllerBase {
 		  'value' => ['#markup' => '<span class="fas fa-angle-double-left"></span><span class="sr-only">First page</span>',],
 		  'href' => $pgn_first_link,
 		  'class' => 'skip-end'
-		);		
-		
+		);
+
 	    // Create a last button
 		if($pgn_pageNum > 1) {
 		  $pgn_previous_get = $_GET;
@@ -144,12 +144,12 @@ class RedeploymentVacancies extends ControllerBase {
 		    'value' => ['#markup' => '<span class="fas fa-angle-left"></span><span class="sr-only">Previous page</span>',],
 			'href' => $pgn_previous_link,
 			'class' => 'skip-one'
-		  );			
+		  );
 		}
-  
+
 	    // Create an array of links for the page links
 	    for ($i = 1; $i <= $pgn_page_total; $i++) {
-		
+
 		  // If the page link doesn't equal the page number, link to it
 		  if($i != $pgn_pageNum) {
 		    $pgn_page_get = $_GET;
@@ -159,7 +159,7 @@ class RedeploymentVacancies extends ControllerBase {
 			  'value' => $i,
 			  'href' => $pgn_page_link
 		    );
-		  } 
+		  }
 		  else {
 		    $pgn_page_get = $_GET;
 		    $pgn_page_link = 'redeployment-vacancies?' . http_build_query($pgn_page_get, '', '&');
@@ -170,7 +170,7 @@ class RedeploymentVacancies extends ControllerBase {
 		    );
 		  }
 	    }
-  
+
 	    // Create a next button
 	    if($pgn_pageNum < $pgn_page_total) {
 		  $pgn_next_get = $_GET;
@@ -188,9 +188,9 @@ class RedeploymentVacancies extends ControllerBase {
 		    'value' => ['#markup' => '<span class="fas fa-angle-right"></span><span class="sr-only">Next page</span>',],
 		    'href' => $pgn_next_link,
 			'class' => 'skip-one'
-		  );			
+		  );
 		}
-		
+
 		// Create a last button
 		$pgn_first_get = $_GET;
 		$pgn_first_get['pageNum'] = $pgn_page_total;
@@ -199,10 +199,10 @@ class RedeploymentVacancies extends ControllerBase {
 		  'value' => ['#markup' => '<span class="fas fa-angle-double-right"></span><span class="sr-only">Last page</span>',],
 		  'href' => $pgn_first_link,
 		  'class' => 'skip-end'
-		);		
+		);
 	  }
     }
-	
+
     // Return values to template
     return [
       '#theme' => 'open_vacancies',
