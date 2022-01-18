@@ -59,6 +59,8 @@ class PageHeaderSubscriber implements EventSubscriberInterface {
     switch ($route_name_parts[1]) {
       case 'openvacancies':
       case 'searchpage':
+      case 'redeployment_openvacancies':
+      case 'redeployment_searchpage':
         $lede = 'Job opportunities at Brighton & Hove City Council, including vacancies in social work and education.';
         break;
 
