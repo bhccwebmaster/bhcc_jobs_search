@@ -2,3 +2,10 @@ services:
   bhcc_jobs_search.display_contract:
     class: Drupal\bhcc_jobs_search\DisplayContract
     arguments: []
+
+  # Alter page header.
+  bhcc_jobs_search.page_header:
+    class: Drupal\bhcc_jobs_search\EventSubscriber\PageHeaderSubscriber
+    tags:
+      - { name: 'event_subscriber' }
+    arguments: ['@current_route_match']
