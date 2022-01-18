@@ -1,8 +1,5 @@
 <?php
-/**
-  * @file
-  * contains \Drupal\bhcc_jobs_search\Plugin\Block\JobsAlertsBlock
-  */
+
 namespace Drupal\bhcc_jobs_search\Plugin\Block;
 
 use Drupal\Core\Form\FormBuilderInterface;
@@ -11,13 +8,13 @@ use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
-  * Provides an alerts block for Tribepad
-  * @Block (
-  *   id = "jobs_alerts_block",
-  *   admin_label = "Jobs alerts block"
-  * )
-  */
-
+ * Provides an alerts block for Tribepad.
+ *
+ * @Block (
+ *   id = "jobs_alerts_block",
+ *   admin_label = "Jobs alerts block"
+ * )
+ */
 class JobsAlertsBlock extends BlockBase implements ContainerFactoryPluginInterface {
 
   /**
@@ -57,9 +54,10 @@ class JobsAlertsBlock extends BlockBase implements ContainerFactoryPluginInterfa
   }
 
   /**
-    * {@inheritdoc}
-	*/
+   * {@inheritdoc}
+   */
   public function build() {
     return $this->formBuilder->getForm('Drupal\bhcc_jobs_search\Form\JobAlertForm');
   }
+
 }

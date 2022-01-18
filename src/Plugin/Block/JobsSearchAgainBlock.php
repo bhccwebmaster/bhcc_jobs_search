@@ -1,8 +1,5 @@
 <?php
-/**
-  * @file
-  * contains \Drupal\bhcc_jobs_search\Plugin\Block\JobsSearchAgainBlock
-  */
+
 namespace Drupal\bhcc_jobs_search\Plugin\Block;
 
 use Drupal\Core\Form\FormBuilderInterface;
@@ -11,13 +8,13 @@ use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
-  * Provides a search block for Tribepad
-  * @Block (
-  *   id = "jobs_search_again_block",
-  *   admin_label = "Jobs search again block"
-  * )
-  */
-
+ * Provides a search block for Tribepad.
+ *
+ * @Block (
+ *   id = "jobs_search_again_block",
+ *   admin_label = "Jobs search again block"
+ * )
+ */
 class JobsSearchAgainBlock extends BlockBase implements ContainerFactoryPluginInterface {
 
   /**
@@ -57,9 +54,10 @@ class JobsSearchAgainBlock extends BlockBase implements ContainerFactoryPluginIn
   }
 
   /**
-    * {@inheritdoc}
-	*/
+   * {@inheritdoc}
+   */
   public function build() {
     return $this->formBuilder->getForm('Drupal\bhcc_jobs_search\Form\SearchAgainForm');
   }
+
 }
