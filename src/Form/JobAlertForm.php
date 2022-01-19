@@ -2,6 +2,9 @@
 
 namespace Drupal\bhcc_jobs_search\Form;
 
+use Drupal\wsdata\WSDataService;
+use Drupal\bhcc_jobs_search\DisplayContract;
+use Drupal\Component\Utility\EmailValidatorInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Component\Utility\HTML;
@@ -15,6 +18,27 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 class JobAlertForm extends FormBase implements ContainerInjectionInterface {
 
   /**
+   * WS Data service.
+   *
+   * @var Drupal\wsdata\WSDataService
+   */
+  protected $wsData;
+
+  /**
+   * Display contract service.
+   *
+   * @var Drupal\bhcc_jobs_search\DisplayContract
+   */
+  protected $displayContract;
+
+  /**
+   * Email validator service.
+   *
+   * @var Drupal\Component\Utility\EmailValidatorInterface
+   */
+  protected $emailValidator;
+
+  /**
    * Messenger Service.
    *
    * @var Drupal\Core\Messenger\MessengerInterface
@@ -24,10 +48,19 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
   /**
    * Constructor.
    *
-   * @param Drupal\Core\Messenger\MessengerInterface $messenger
+   * @param \Drupal\wsdata\WSDataService $ws_data
+   *   WS data service.
+   * @param \Drupal\bhcc_jobs_search\DisplayContract $display_contract
+   *   Display contract service.
+   * @param Drupal\Component\Utility\EmailValidatorInterface $email_validator
+   *   Email validator service.
+   * @param \Drupal\Core\Messenger\MessengerInterface $messenger
    *   Messenger service.
    */
-  public function __construct(MessengerInterface $messenger) {
+  public function __construct(WSDataService $ws_data, DisplayContract $display_contract, EmailValidatorInterface $email_validator, MessengerInterface $messenger) {
+    $this->wsData = $ws_data;
+    $this->displayContract = $display_contract;
+    $this->emailValidator = $email_validator;
     $this->messenger = $messenger;
   }
 
@@ -36,19 +69,22 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
    */
   public static function create(ContainerInterface $container) {
     return new static(
+      $container->get('wsdata'),
+      $container->get('bhcc_jobs_search.display_contract'),
+      $container->get('email.validator'),
       $container->get('messenger')
-     );
+    );
   }
 
   /**
-   * @inheritdoc
+   * {@inheritdoc}
    */
   public function getFormId() {
     return 'bhcc_jobs_search_job_alert_form';
   }
 
   /**
-   * @inheritdoc
+   * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state) {
 
@@ -64,24 +100,27 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
     $getkeywords = '';
     $getsalary = '';
 
-    if (isset($_GET['category'])) {
-      $getcategory = trim(HTML::escape($_GET['category']));
+    // Get query string.
+    $query_vars = $this->getRequest()->query->all();
+
+    if (isset($query_vars['category'])) {
+      $getcategory = trim(HTML::escape($query_vars['category']));
     }
 
-    if (isset($_GET['job_type'])) {
-      $getcontract = trim(HTML::escape($_GET['job_type']));
+    if (isset($query_vars['job_type'])) {
+      $getcontract = trim(HTML::escape($query_vars['job_type']));
     }
 
-    if (isset($_GET['keywords'])) {
-      $getkeywords = trim(HTML::escape($_GET['keywords']));
+    if (isset($query_vars['keywords'])) {
+      $getkeywords = trim(HTML::escape($query_vars['keywords']));
     }
 
-    if (isset($_GET['custom_fields']['0']['value'])) {
-      $getpattern = trim(HTML::escape($_GET['custom_fields']['0']['value']));
+    if (isset($query_vars['custom_fields']['0']['value'])) {
+      $getpattern = trim(HTML::escape($query_vars['custom_fields']['0']['value']));
     }
 
-    if (isset($_GET['custom_fields']['1']['value'])) {
-      $getsalary = trim(HTML::escape($_GET['custom_fields']['1']['value']));
+    if (isset($query_vars['custom_fields']['1']['value'])) {
+      $getsalary = trim(HTML::escape($query_vars['custom_fields']['1']['value']));
     }
 
     $textcategory = '';
@@ -89,8 +128,6 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
     $textcontract = '';
     $textkeywords = '';
     $textsalary = '';
-
-    $displaycontract = \Drupal::service('bhcc_jobs_search.display_contract');
 
     if ($getkeywords) {
       $textkeywords = str_replace("+", " ", $getkeywords);
@@ -100,28 +137,28 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
     }
 
     if ($getcategory) {
-      $textcategory = $displaycontract->display_category($getcategory);
+      $textcategory = $this->displayContract->display_category($getcategory);
     }
     else {
       $textcategory = 'All';
     }
 
     if ($getpattern) {
-      $textpattern = $displaycontract->display_pattern($getpattern);
+      $textpattern = $this->displayContract->display_pattern($getpattern);
     }
     else {
       $textpattern = 'All';
     }
 
     if ($getsalary) {
-      $textsalary = $displaycontract->display_salary($getsalary);
+      $textsalary = $this->displayContract->display_salary($getsalary);
     }
     else {
       $textsalary = 'All';
     }
 
     if ($getcontract) {
-      $textcontract = $displaycontract->display_contract($getcontract);
+      $textcontract = $this->displayContract->display_contract($getcontract);
     }
     else {
       $textcontract = 'All';
@@ -136,7 +173,7 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
 
     // Job number as free text input.
     $form['email'] = [
-      '#title' => t('Email address'),
+      '#title' => $this->t('Email address'),
       '#type' => 'textfield',
       '#size' => 50,
     ];
@@ -152,7 +189,7 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
 
     // Render select using job category options values.
     $form['frequency'] = [
-      '#title' => t('Frequency'),
+      '#title' => $this->t('Frequency'),
       '#type' => 'radios',
       '#options' => $form['frequency_options']['#value'],
     ];
@@ -166,7 +203,7 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
 
     // Consent checkbox.
     $form['consent'] = [
-      '#title' => t('I consent to my data being used to send me job alerts'),
+      '#title' => $this->t('I consent to my data being used to send me job alerts'),
       '#type' => 'checkbox',
     ];
 
@@ -181,17 +218,17 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
   }
 
   /**
-   * (@inheritdoc)
+   * {@inheritdoc}
    */
   public function validateForm(array &$form, FormStateInterface $form_state) {
     $email_val = $form_state->getValue('email');
     if ($email_val == NULL) {
-      $form_state->setErrorByName('email', t('Please enter an email address'));
+      $form_state->setErrorByName('email', $this->t('Please enter an email address'));
       return;
     }
 
     // Check email is valid using email validator service.
-    $drupal_email_valid = \Drupal::service('email.validator')->isValid($email_val);
+    $drupal_email_valid = $this->emailValidator->isValid($email_val);
 
     // Check email is valid using regex.
     // @todo add a new validator service and use that.
@@ -199,24 +236,24 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
 
     // Set error if either service indicates email is invalid.
     if (!$drupal_email_valid || !$regex_email_valid) {
-      $form_state->setErrorByName('email', t('The email address %mail is not valid', ['%mail' => $email_val]));
+      $form_state->setErrorByName('email', $this->t('The email address %mail is not valid', ['%mail' => $email_val]));
       return;
     }
 
     $frequency_val = $form_state->getValue('frequency');
     if ($frequency_val == NULL) {
-      $form_state->setErrorByName('frequency', t('Please select a frequency'));
+      $form_state->setErrorByName('frequency', $this->t('Please select a frequency'));
       return;
     }
     $consent_val = $form_state->getValue('consent');
     if ($consent_val == NULL) {
-      $form_state->setErrorByName('consent', t('Please confirm your consent'));
+      $form_state->setErrorByName('consent', $this->t('Please confirm your consent'));
       return;
     }
   }
 
   /**
-   * @inheritdoc
+   * {@inheritdoc}
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
 
@@ -230,24 +267,24 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
     $insertpattern = '';
     $insertsalary = '';
 
-    if (isset($_GET['category'])) {
-      $insertcategory = trim(HTML::escape($_GET['category']));
+    if (isset($query_vars['category'])) {
+      $insertcategory = trim(HTML::escape($query_vars['category']));
     }
 
-    if (isset($_GET['job_type'])) {
-      $insertcontract = trim(HTML::escape($_GET['job_type']));
+    if (isset($query_vars['job_type'])) {
+      $insertcontract = trim(HTML::escape($query_vars['job_type']));
     }
 
-    if (isset($_GET['keywords'])) {
-      $insertkeywords = trim(HTML::escape($_GET['keywords']));
+    if (isset($query_vars['keywords'])) {
+      $insertkeywords = trim(HTML::escape($query_vars['keywords']));
     }
 
-    if (isset($_GET['custom_fields']['0']['value'])) {
-      $insertpattern = trim(HTML::escape($_GET['custom_fields']['0']['value']));
+    if (isset($query_vars['custom_fields']['0']['value'])) {
+      $insertpattern = trim(HTML::escape($query_vars['custom_fields']['0']['value']));
     }
 
-    if (isset($_GET['custom_fields']['1']['value'])) {
-      $insertsalary = trim(HTML::escape($_GET['custom_fields']['1']['value']));
+    if (isset($query_vars['custom_fields']['1']['value'])) {
+      $insertsalary = trim(HTML::escape($query_vars['custom_fields']['1']['value']));
     }
 
     $insertdata = [
@@ -260,12 +297,9 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
       "Keyword" => $insertkeywords,
     ];
 
-    // $insertdata = Array("Email_Address" => $insertemail, "Keyword" => 'test');
-    $wsdata = \Drupal::service('wsdata');
-
-    // Call Tribepad search webservice with URL paramters passed as the queries token.
-    // $wsdata->call('boomi_insert', 'post', Array(), json_encode($insertdata, JSON_UNESCAPED_UNICODE));.
-    $ws_response = $wsdata->call('boomi_insert', 'post', [], json_encode($insertdata, JSON_UNESCAPED_UNICODE));
+    // Call Tribepad search webservice with URL paramters passed as
+    // the queries token.
+    $ws_response = $this->wsData->call('boomi_insert', 'post', [], json_encode($insertdata, JSON_UNESCAPED_UNICODE));
 
     $this->messenger->addStatus($ws_response['Response']);
 
