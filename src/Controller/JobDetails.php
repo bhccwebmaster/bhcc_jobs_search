@@ -2,24 +2,72 @@
 
 namespace Drupal\bhcc_jobs_search\Controller;
 
+use Drupal\wsdata\WSDataService;
+use Drupal\bhcc_jobs_search\DisplayContract;
+use Symfony\Component\HttpFoundation\Request;
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- *
+ * Job details controller.
  */
-class JobDetails extends ControllerBase {
+class JobDetails extends ControllerBase implements ContainerInjectionInterface {
 
   /**
+   * WS Data service.
    *
+   * @var Drupal\wsdata\WSDataService
    */
-  public function content() {
+  protected $wsData;
+
+  /**
+   * Display contract service.
+   *
+   * @var Drupal\bhcc_jobs_search\DisplayContract
+   */
+  protected $displayContract;
+
+  /**
+   * Constructor.
+   *
+   * @param \Drupal\wsdata\WSDataService $ws_data
+   *   WS data service.
+   * @param \Drupal\bhcc_jobs_search\DisplayContract $display_contract
+   *   Display contract service.
+   */
+  public function __construct(WSDataService $ws_data, DisplayContract $display_contract) {
+    $this->wsData = $ws_data;
+    $this->displayContract = $display_contract;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container) {
+    return new static(
+      $container->get('wsdata'),
+      $container->get('bhcc_jobs_search.display_contract'),
+    );
+  }
+
+  /**
+   * Job details content method.
+   *
+   * @param \Symfony\Component\HttpFoundation\Request $request
+   *   Syfony request service.
+   *
+   * @return array
+   *   Build array.
+   */
+  public function content(Request $request) {
 
     // Retrieve job ID from query.
-    $job_id = $_GET['job_id'];
+    // $query_vars = $request->query->all();
+    $job_id = $request->query->get('job_id');
 
     // Call Tribepad search webservice with wsqueries passed as the queries token.
-    $wsdata = \Drupal::service('wsdata');
-    $ws_job = $wsdata->call('tribepad_job_retrieve', 'get', ['jobID' => $job_id]);
+    $ws_job = $this->wsData->call('tribepad_job_retrieve', 'get', ['jobID' => $job_id]);
 
     // Declare common error handling variables.
     $ws_job_error = '';
@@ -28,13 +76,12 @@ class JobDetails extends ControllerBase {
 
     // Retrieve tokens.
     if ($ws_job) {
-      $displaycontract = \Drupal::service('bhcc_jobs_search.display_contract');
       $module_path = drupal_get_path('module', 'bhcc_jobs_search');
       $ws_job_returned = TRUE;
       $ws_job_job_title = html_entity_decode($ws_job['job']['job_title']);
       $ws_job_job_reference = html_entity_decode($ws_job['job']['reference']);
       $ws_job_positions = html_entity_decode($ws_job['job']['no_of_positions']);
-      $ws_job_contract = $displaycontract->display_contract($ws_job['job']['job_type']);
+      $ws_job_contract = $this->displayContract->display_contract($ws_job['job']['job_type']);
       $ws_job_salary = html_entity_decode($ws_job['job']['salaryText']);
       $ws_job_hours = html_entity_decode($ws_job['job']['shift_hours']);
       $ws_job_closing_date = '';
