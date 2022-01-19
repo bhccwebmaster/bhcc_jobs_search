@@ -1,17 +1,15 @@
 <?php
-/**
- * @file
- * Contains \Drupal\bhcc_jobs_search\Controller\JobAlertUnsubscribe
- */
 
 namespace Drupal\bhcc_jobs_search\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
-use Drupal\Core\Render\Markup;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
+/**
+ *
+ */
 class JobAlertUnsubscribe extends ControllerBase implements ContainerInjectionInterface {
 
   /**
@@ -22,7 +20,7 @@ class JobAlertUnsubscribe extends ControllerBase implements ContainerInjectionIn
   protected $messenger;
 
   /**
-   * Constructor
+   * Constructor.
    *
    * @param Drupal\Core\Messenger\MessengerInterface $messenger
    *   Messenger service.
@@ -40,37 +38,42 @@ class JobAlertUnsubscribe extends ControllerBase implements ContainerInjectionIn
      );
   }
 
+  /**
+   *
+   */
   public function content() {
 
-	$unsub_message = '';
+    $unsub_message = '';
 
-	if(isset($_GET['ui'])) {
-	  $unsub_ui = $_GET['ui'];
+    if (isset($_GET['ui'])) {
+      $unsub_ui = $_GET['ui'];
 
-	  $insertdata = Array(
-	    "UI" => $unsub_ui
-	  );
+      $insertdata = [
+        "UI" => $unsub_ui,
+      ];
 
-	  $wsdata = \Drupal::service('wsdata');
+      $wsdata = \Drupal::service('wsdata');
 
-	  $ws_response = $wsdata->call('boomi_unsub', 'post', Array(), json_encode($insertdata, JSON_UNESCAPED_UNICODE));
+      $ws_response = $wsdata->call('boomi_unsub', 'post', [], json_encode($insertdata, JSON_UNESCAPED_UNICODE));
 
-	  $unsub_message = $ws_response['Response'];
+      $unsub_message = $ws_response['Response'];
 
-	  $this->messenger->addStatus($unsub_message);
+      $this->messenger->addStatus($unsub_message);
 
-	} else {
+    }
+    else {
 
       $unsub_message = t('There has been an error');
 
-	  $this->messenger->addStatus($unsub_message);
+      $this->messenger->addStatus($unsub_message);
 
     }
 
     return [
-	  '#type' => 'markup',
-	  '#markup' => $unsub_message
+      '#type' => 'markup',
+      '#markup' => $unsub_message,
     ];
 
   }
+
 }
