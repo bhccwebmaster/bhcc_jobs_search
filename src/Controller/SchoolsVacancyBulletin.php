@@ -2,29 +2,79 @@
 
 namespace Drupal\bhcc_jobs_search\Controller;
 
+use Drupal\wsdata\WSDataService;
+use Drupal\bhcc_jobs_search\DisplayContract;
+use Symfony\Component\HttpFoundation\Request;
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- *
+ * Schools vacancy bulletin controller.
  */
-class SchoolsVacancyBulletin extends ControllerBase {
+class SchoolsVacancyBulletin extends ControllerBase implements ContainerInjectionInterface {
 
   /**
+   * WS Data service.
    *
+   * @var Drupal\wsdata\WSDataService
    */
-  public function content() {
+  protected $wsData;
+
+  /**
+   * Display contract service.
+   *
+   * @var Drupal\bhcc_jobs_search\DisplayContract
+   */
+  protected $displayContract;
+
+  /**
+   * Constructor.
+   *
+   * @param \Drupal\wsdata\WSDataService $ws_data
+   *   WS data service.
+   * @param \Drupal\bhcc_jobs_search\DisplayContract $display_contract
+   *   Display contract service.
+   */
+  public function __construct(WSDataService $ws_data, DisplayContract $display_contract) {
+    $this->wsData = $ws_data;
+    $this->displayContract = $display_contract;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container) {
+    return new static(
+      $container->get('wsdata'),
+      $container->get('bhcc_jobs_search.display_contract'),
+    );
+  }
+
+  /**
+   * School bu;;etin content method.
+   *
+   * @param \Symfony\Component\HttpFoundation\Request $request
+   *   Syfony request service.
+   *
+   * @return array
+   *   Build array.
+   */
+  public function content(Request $request) {
+
+    // Get query string.
+    $query_vars = $request->query->all();
 
     // Retrieve queries from URL and send to TribePad API.
-    $build_query = http_build_query($_GET) . "\n";
+    $build_query = http_build_query($query_vars) . "\n";
     $wsqueries = '&num=999&business_unit_id=197&include_custom_fields=1&region_id=56&view_mode[0]=1&view_mode[1]=2&' . $build_query;
 
-    // Retrieve wsdata service.
-    $wsdata = \Drupal::service('wsdata');
+    // Call Tribepad search webservice with URL paramters
+    // passed as the queries token.
+    $ws_search = $this->wsData->call('tribepad_search_', 'get', ['queries' => $wsqueries]);
 
-    // Call Tribepad search webservice with URL paramters passed as the queries token.
-    $ws_search = $wsdata->call('tribepad_search_', 'get', ['queries' => $wsqueries]);
-
-    // Create variable that will contain the number of jobs returned or error message.
+    // Create variable that will contain the number of jobs returned
+    // or error message.
     $ws_search_result = '';
 
     // Create array that will contain the results of the search.
@@ -35,9 +85,6 @@ class SchoolsVacancyBulletin extends ControllerBase {
 
       // Store total jobs from summary as variable.
       $ws_search_total_jobs = $ws_search['summary']['total_jobs'];
-
-      // Retrieve the display contact service.
-      $displaycontract = \Drupal::service('bhcc_jobs_search.display_contract');
 
       // If jobs are returned, extract data as tokens for template.
       if ($ws_search_total_jobs) {
@@ -70,7 +117,7 @@ class SchoolsVacancyBulletin extends ControllerBase {
             'directorate' => trim(html_entity_decode($value['business_unit'])),
             'location' => html_entity_decode($value['location_city']),
             // Use the display contract service to convert type code into text.
-            'contract' => html_entity_decode($displaycontract->display_contract($value['job_type'])),
+            'contract' => html_entity_decode($this->displayContract->display_contract($value['job_type'])),
             'apply' => $process_apply_date,
             'reference' => html_entity_decode($value['reference']),
             'pattern' => html_entity_decode($pattern),
@@ -85,7 +132,8 @@ class SchoolsVacancyBulletin extends ControllerBase {
       elseif ($ws_search_total_jobs == 0) {
         $ws_search_result = 'Zero';
       }
-      // If the web service doesn't return a jobs number, display an error message.
+      // If the web service doesn't return a jobs number,
+      // display an error message.
       else {
         $ws_search_result = 'Error';
       }
