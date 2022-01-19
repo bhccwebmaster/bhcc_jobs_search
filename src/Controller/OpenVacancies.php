@@ -2,6 +2,8 @@
 
 namespace Drupal\bhcc_jobs_search\Controller;
 
+use Drupal\wsdata\WSDataService;
+use Drupal\bhcc_jobs_search\DisplayContract;
 use Drupal\Core\Pager\PagerManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Drupal\Core\Controller\ControllerBase;
@@ -14,6 +16,20 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 class OpenVacancies extends ControllerBase implements ContainerInjectionInterface {
 
   /**
+   * WS Data service.
+   *
+   * @var Drupal\wsdata\WSDataService
+   */
+  protected $wsData;
+
+  /**
+   * Display contract service.
+   *
+   * @var Drupal\bhcc_jobs_search\DisplayContract
+   */
+  protected $displayContract;
+
+  /**
    * Pager Manager.
    *
    * @var Drupal\Core\Pager\PagerManagerInterface
@@ -23,10 +39,16 @@ class OpenVacancies extends ControllerBase implements ContainerInjectionInterfac
   /**
    * Constructor.
    *
+   * @param \Drupal\wsdata\WSDataService $ws_data
+   *   WS data service.
+   * @param \Drupal\bhcc_jobs_search\DisplayContract $display_contract
+   *   Display contract service.
    * @param \Drupal\Core\Pager\PagerManagerInterface $pager_manager
    *   Pager manager service.
    */
-  public function __construct(PagerManagerInterface $pager_manager) {
+  public function __construct(WSDataService $ws_data, DisplayContract $display_contract, PagerManagerInterface $pager_manager) {
+    $this->wsData = $ws_data;
+    $this->displayContract = $display_contract;
     $this->pagerManager = $pager_manager;
   }
 
@@ -35,8 +57,10 @@ class OpenVacancies extends ControllerBase implements ContainerInjectionInterfac
    */
   public static function create(ContainerInterface $container) {
     return new static(
+      $container->get('wsdata'),
+      $container->get('bhcc_jobs_search.display_contract'),
       $container->get('pager.manager')
-     );
+    );
   }
 
   /**
@@ -64,11 +88,8 @@ class OpenVacancies extends ControllerBase implements ContainerInjectionInterfac
     unset($query_vars['pageNum']);
     $wsqueries = '&include_custom_fields=1&region_id=56&view_mode[0]=1&view_mode[1]=2&' . $build_query;
 
-    // Retrieve wsdata service.
-    $wsdata = \Drupal::service('wsdata');
-
     // Call Tribepad search webservice with URL paramters passed as the queries token.
-    $ws_search = $wsdata->call('tribepad_search_', 'get', ['queries' => $wsqueries]);
+    $ws_search = $this->wsData->call('tribepad_search_', 'get', ['queries' => $wsqueries]);
 
     // Create variable that will contain the number of jobs returned or error message.
     $ws_search_result = '';
@@ -84,9 +105,6 @@ class OpenVacancies extends ControllerBase implements ContainerInjectionInterfac
 
       // Store total jobs from summary as variable.
       $ws_search_total_jobs = $ws_search['summary']['total_jobs'];
-
-      // Retrieve the display contact service.
-      $displaycontract = \Drupal::service('bhcc_jobs_search.display_contract');
 
       // If jobs are returned, extract data as tokens for template.
       if ($ws_search_total_jobs) {
@@ -116,7 +134,7 @@ class OpenVacancies extends ControllerBase implements ContainerInjectionInterfac
             'location' => html_entity_decode($value['location_city']),
             'salary' => html_entity_decode($value['salaryDisplay']),
             // Use the display contract service to convert type code into text.
-            'contract' => html_entity_decode($displaycontract->display_contract($value['job_type'])),
+            'contract' => html_entity_decode($this->displayContract->display_contract($value['job_type'])),
             'apply' => $process_apply_date,
             'posted' => date_format(date_create($value['open_date']), "j F Y"),
           ];
