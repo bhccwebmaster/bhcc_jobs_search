@@ -5,12 +5,15 @@ namespace Drupal\bhcc_jobs_search\Controller;
 use Drupal\Core\Controller\ControllerBase;
 
 /**
- *
+ * Search page controller class.
  */
 class SearchPage extends ControllerBase {
 
   /**
+   * Search page content method.
    *
+   * @return array
+   *   Build array.
    */
   public function content() {
 

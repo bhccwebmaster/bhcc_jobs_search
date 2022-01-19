@@ -5,12 +5,15 @@ namespace Drupal\bhcc_jobs_search\Controller;
 use Drupal\Core\Controller\ControllerBase;
 
 /**
- *
+ * Redeployment search controller class.
  */
 class RedeploymentSearch extends ControllerBase {
 
   /**
+   * Redeployment search page content method.
    *
+   * @return array
+   *   Build array.
    */
   public function content() {
 
