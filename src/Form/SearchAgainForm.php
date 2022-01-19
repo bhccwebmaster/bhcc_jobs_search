@@ -16,14 +16,14 @@
   */
 
 class SearchAgainForm extends FormBase {
-	
+
   /**
    * @inheritdoc
    */
   public function getFormId() {
     return 'bhcc_jobs_search_form';
   }
-  
+
   /**
    * @inheritdoc
    */
@@ -34,13 +34,13 @@ class SearchAgainForm extends FormBase {
 
     // If the webservice has run, build form
     if($ws_options) {
-		
+
 	  $form['search_header'] = [
 	    '#type' => 'html_tag',
 	    '#tag' => 'h2',
 	    '#value' => $this->t('Search jobs'),
 	  ];
-	
+
       // Keyword as free text input
       $form['keyword'] = Array(
         '#title' => t('Keyword / job reference'),
@@ -50,7 +50,7 @@ class SearchAgainForm extends FormBase {
 
       // Extract Job Categories from wscall
       $ws_job_category = $ws_options['job_categories']['job_category'];
-      
+
       // Iterate over TribePad data structure so array is broken into key value pairs
       $job_category_array = Array();
       foreach ($ws_job_category as $value) {
@@ -58,14 +58,14 @@ class SearchAgainForm extends FormBase {
           $job_category_array[$value['id']] = html_entity_decode($value['name']);
         //}
       }
-	        
+
       // Store job_category_array as a set of values
       $form['job_category_options'] = Array(
         '#type' => 'value',
         '#value' => $job_category_array,
       );
 
-      // Render select using job category options values 
+      // Render select using job category options values
       $form['job_category'] = Array(
         '#title' => t('Job category'),
         '#type' => 'select',
@@ -84,14 +84,14 @@ class SearchAgainForm extends FormBase {
           $working_hours_array[$value['id']] = html_entity_decode($value['label']);
         //}
       }
-      
+
       // Store working_hours_array as a set of values
       $form['working_hours_options'] = Array(
         '#type' => 'value',
         '#value' => $working_hours_array,
       );
-	  
-      // Render working hours options values 
+
+      // Render working hours options values
       $form['working_hours'] = Array(
         '#title' => t('Working pattern'),
         '#type' => 'select',
@@ -110,14 +110,14 @@ class SearchAgainForm extends FormBase {
           $salary_range_array[$value['id']] = html_entity_decode($value['label']);
         //}
       }
-      
+
       // Store salary_range_array as a set of values
       $form['salary_range_options'] = Array(
         '#type' => 'value',
         '#value' => $salary_range_array,
       );
-	  
-      // Render salary options values 
+
+      // Render salary options values
       $form['salary_range'] = Array(
         '#title' => t('Salary'),
         '#type' => 'select',
@@ -134,14 +134,14 @@ class SearchAgainForm extends FormBase {
       foreach ($ws_contract_type as $value) {
         $contract_type_array[$value['id']] = html_entity_decode($value['name']);
       }
-      
+
       // Store contract_type_array array as a set of values
       $form['contract_type_options'] = Array(
         '#type' => 'value',
         '#value' => $contract_type_array,
       );
 
-      // Render select using job category options values 
+      // Render select using job category options values
       $form['contract_type'] = Array(
         '#title' => t('Contract type'),
         '#type' => 'select',
@@ -149,7 +149,7 @@ class SearchAgainForm extends FormBase {
         '#empty_option' => t('Please select'),
         '#empty_value' => '',
       );
-      
+
       $form['submit'] = Array (
         '#type' => 'submit',
         '#value' => 'Search',
@@ -157,8 +157,8 @@ class SearchAgainForm extends FormBase {
       );
 
 
-    } 
-    
+    }
+
     // Webservice failure message
     else {
       $form['submit'] = Array (
@@ -170,7 +170,7 @@ class SearchAgainForm extends FormBase {
     return $form;
 
   }
-  
+
   /**
    * @inheritdoc
    */
@@ -208,12 +208,6 @@ class SearchAgainForm extends FormBase {
       $url_query_keyword = trim(HTML::escape($form_state->getValue('keyword')));
       $url_queries['keywords'] = str_replace(' ', '+', $url_query_keyword);
     }
-	
-    // Default to 10 results per page
-    $url_queries['num'] = 10;
-
-    // Default to page 1
-    $url_queries['pageNum'] = 1;
 
     // On submit, redirect to Open Vacancies page with appended queries
     $form_state->setRedirect('bhcc_jobs_search.openvacancies', $url_queries);

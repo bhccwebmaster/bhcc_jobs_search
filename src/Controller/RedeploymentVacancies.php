@@ -2,20 +2,66 @@
 
 namespace Drupal\bhcc_jobs_search\Controller;
 
+use Drupal\Core\Pager\PagerManagerInterface;
+use Symfony\Component\HttpFoundation\Request;
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- *
+ * RedeploymentVacancies Controller.
  */
-class RedeploymentVacancies extends ControllerBase {
+class RedeploymentVacancies extends ControllerBase implements ContainerInjectionInterface {
 
   /**
+   * Pager Manager.
    *
+   * @var Drupal\Core\Pager\PagerManagerInterface
    */
-  public function content() {
+  protected $pagerManager;
+
+  /**
+   * Constructor.
+   *
+   * @param \Drupal\Core\Pager\PagerManagerInterface $pager_manager
+   *   Pager manager service.
+   */
+  public function __construct(PagerManagerInterface $pager_manager) {
+    $this->pagerManager = $pager_manager;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container) {
+    return new static(
+      $container->get('pager.manager')
+     );
+  }
+
+  /**
+   * Redeployment Vaccanies content method.
+   *
+   * @param \Symfony\Component\HttpFoundation\Request $request
+   *   Syfony request service.
+   *
+   * @return array
+   *   Build array.
+   */
+  public function content(Request $request) {
+
+    // Get query string.
+    $query_vars = $request->query->all();
+
+    // Add 1 to Drupal page number for Triepad (Drupal indexes from 0).
+    if (!empty($query_vars['page'])) {
+      $query_vars['pageNum'] = $query_vars['page'] + 1;
+      unset($query_vars['page']);
+    }
 
     // Retrieve queries from URL and send to TribePad API.
-    $build_query = http_build_query($_GET) . "\n";
+    $build_query = http_build_query($query_vars) . "\n";
+    unset($query_vars['pageNum']);
     $wsqueries = '&include_custom_fields=1&region_id=56&view_mode[0]=1&view_mode[1]=3&' . $build_query;
 
     // Retrieve wsdata service.
@@ -30,9 +76,6 @@ class RedeploymentVacancies extends ControllerBase {
     // Create array that will contain the results of the search.
     $ws_search_result_array = [];
 
-    // Create array that will contain the pagination links.
-    $pgn_links = [];
-
     // If the webservice has run, return results.
     if ($ws_search) {
 
@@ -46,7 +89,7 @@ class RedeploymentVacancies extends ControllerBase {
       if ($ws_search_total_jobs) {
 
         // Array data structure is different for single and multiple jobs.
-        if ($ws_search['jobs']['job']['0']) {
+        if (!empty($ws_search['jobs']['job']['0'])) {
           $ws_search_jobs = $ws_search['jobs']['job'];
           // Return multiple jobs found message.
           $ws_search_result = $ws_search_total_jobs;
@@ -95,117 +138,13 @@ class RedeploymentVacancies extends ControllerBase {
     // Only run if there are jobs.
     if ($ws_search_total_jobs) {
 
-      // Retrieve total number of jobs.
-      $pgn_results = $ws_search_total_jobs;
+      // Build the pagination.
+      $this->pagerManager->createPager($ws_search_total_jobs, 10);
+      $pager = [
+        '#type' => 'pager',
+        '#quantity' => 8,
+      ];
 
-      // Retrieve job limit per page, default to 10 if none is set.
-      if (isset($_GET['num'])) {
-        $pgn_num = $_GET['num'];
-      }
-      else {
-        $pgn_num = 10;
-      }
-
-      // Retrieve page number, default to 1 if none is set.
-      if (isset($_GET['pageNum'])) {
-        $pgn_pageNum = $_GET['pageNum'];
-      }
-      else {
-        $pgn_pageNum = 1;
-      }
-
-      // Calculate total number of pagination links by dividing results by job limit per page and rounding up.
-      $pgn_page_total = ceil($pgn_results / $pgn_num);
-
-      // Only run if the number of page links is greater than one.
-      if ($pgn_page_total > 1) {
-
-        // Create a first button.
-        $pgn_first_get = $_GET;
-        $pgn_first_get['pageNum'] = 1;
-        $pgn_first_link = 'redeployment-vacancies?' . http_build_query($pgn_first_get, '', '&');
-        $pgn_links[] = [
-          'value' => ['#markup' => '<span class="fas fa-angle-double-left"></span><span class="sr-only">First page</span>'],
-          'href' => $pgn_first_link,
-          'class' => 'skip-end',
-        ];
-
-        // Create a last button.
-        if ($pgn_pageNum > 1) {
-          $pgn_previous_get = $_GET;
-          $pgn_previous_get['pageNum'] = ($pgn_pageNum - 1);
-          $pgn_previous_link = 'redeployment-vacancies?' . http_build_query($pgn_previous_get, '', '&');
-          $pgn_links[] = [
-            'value' => ['#markup' => '<span class="fas fa-angle-left"></span><span class="sr-only">Previous page</span>'],
-            'href' => $pgn_previous_link,
-            'class' => 'skip-one',
-          ];
-        }
-        else {
-          $pgn_previous_get = $_GET;
-          $pgn_previous_link = 'redeployment-vacancies?' . http_build_query($pgn_previous_get, '', '&');
-          $pgn_links[] = [
-            'value' => ['#markup' => '<span class="fas fa-angle-left"></span><span class="sr-only">Previous page</span>'],
-            'href' => $pgn_previous_link,
-            'class' => 'skip-one',
-          ];
-        }
-
-        // Create an array of links for the page links.
-        for ($i = 1; $i <= $pgn_page_total; $i++) {
-
-          // If the page link doesn't equal the page number, link to it.
-          if ($i != $pgn_pageNum) {
-            $pgn_page_get = $_GET;
-            $pgn_page_get['pageNum'] = ($i);
-            $pgn_page_link = 'redeployment-vacancies?' . http_build_query($pgn_page_get, '', '&');
-            $pgn_links[] = [
-              'value' => $i,
-              'href' => $pgn_page_link,
-            ];
-          }
-          else {
-            $pgn_page_get = $_GET;
-            $pgn_page_link = 'redeployment-vacancies?' . http_build_query($pgn_page_get, '', '&');
-            $pgn_links[] = [
-              'value' => $i,
-              'href' => $pgn_page_link,
-              'class' => 'active',
-            ];
-          }
-        }
-
-        // Create a next button.
-        if ($pgn_pageNum < $pgn_page_total) {
-          $pgn_next_get = $_GET;
-          $pgn_next_get['pageNum'] = ($pgn_pageNum + 1);
-          $pgn_next_link = 'redeployment-vacancies?' . http_build_query($pgn_next_get, '', '&');
-          $pgn_links[] = [
-            'value' => ['#markup' => '<span class="fas fa-angle-right"></span><span class="sr-only">Next page</span>'],
-            'href' => $pgn_next_link,
-            'class' => 'skip-one',
-          ];
-        }
-        else {
-          $pgn_next_get = $_GET;
-          $pgn_next_link = 'redeployment-vacancies?' . http_build_query($pgn_next_get, '', '&');
-          $pgn_links[] = [
-            'value' => ['#markup' => '<span class="fas fa-angle-right"></span><span class="sr-only">Next page</span>'],
-            'href' => $pgn_next_link,
-            'class' => 'skip-one',
-          ];
-        }
-
-        // Create a last button.
-        $pgn_first_get = $_GET;
-        $pgn_first_get['pageNum'] = $pgn_page_total;
-        $pgn_first_link = 'redeployment-vacancies?' . http_build_query($pgn_first_get, '', '&');
-        $pgn_links[] = [
-          'value' => ['#markup' => '<span class="fas fa-angle-double-right"></span><span class="sr-only">Last page</span>'],
-          'href' => $pgn_first_link,
-          'class' => 'skip-end',
-        ];
-      }
     }
 
     // Return values to template.
@@ -214,7 +153,8 @@ class RedeploymentVacancies extends ControllerBase {
       '#title' => 'Open redeployment vacancies',
       '#results' => $ws_search_result_array,
       '#jobsfound' => $ws_search_result,
-      '#pagination' => $pgn_links,
+      '#pagination' => NULL,
+      '#pager' => $pager ?? NULL,
     ];
   }
 

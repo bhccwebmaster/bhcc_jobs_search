@@ -26,7 +26,8 @@ function bhcc_jobs_search_theme ($existing, $type, $theme, $path) {
         'jobsfound' => NULL,
 		    'pagination' => NULL,
 		    'form' => NULL,
-		    'alertform' => NULL
+		    'alertform' => NULL,
+        'pager' => NULL,
       ]
     ],
     'job_details' => [
