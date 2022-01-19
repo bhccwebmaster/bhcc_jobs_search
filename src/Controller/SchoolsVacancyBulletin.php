@@ -117,7 +117,7 @@ class SchoolsVacancyBulletin extends ControllerBase implements ContainerInjectio
             'directorate' => trim(html_entity_decode($value['business_unit'])),
             'location' => html_entity_decode($value['location_city']),
             // Use the display contract service to convert type code into text.
-            'contract' => html_entity_decode($this->displayContract->display_contract($value['job_type'])),
+            'contract' => html_entity_decode($this->displayContract->transformContract($value['job_type'])),
             'apply' => $process_apply_date,
             'reference' => html_entity_decode($value['reference']),
             'pattern' => html_entity_decode($pattern),

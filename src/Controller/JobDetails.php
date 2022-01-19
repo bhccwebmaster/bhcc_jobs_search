@@ -81,7 +81,7 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
       $ws_job_job_title = html_entity_decode($ws_job['job']['job_title']);
       $ws_job_job_reference = html_entity_decode($ws_job['job']['reference']);
       $ws_job_positions = html_entity_decode($ws_job['job']['no_of_positions']);
-      $ws_job_contract = $this->displayContract->display_contract($ws_job['job']['job_type']);
+      $ws_job_contract = $this->displayContract->transformContract($ws_job['job']['job_type']);
       $ws_job_salary = html_entity_decode($ws_job['job']['salaryText']);
       $ws_job_hours = html_entity_decode($ws_job['job']['shift_hours']);
       $ws_job_closing_date = '';

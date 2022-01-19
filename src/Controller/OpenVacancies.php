@@ -136,7 +136,7 @@ class OpenVacancies extends ControllerBase implements ContainerInjectionInterfac
             'location' => html_entity_decode($value['location_city']),
             'salary' => html_entity_decode($value['salaryDisplay']),
             // Use the display contract service to convert type code into text.
-            'contract' => html_entity_decode($this->displayContract->display_contract($value['job_type'])),
+            'contract' => html_entity_decode($this->displayContract->transformContract($value['job_type'])),
             'apply' => $process_apply_date,
             'posted' => date_format(date_create($value['open_date']), "j F Y"),
           ];

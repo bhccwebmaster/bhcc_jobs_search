@@ -137,28 +137,28 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
     }
 
     if ($getcategory) {
-      $textcategory = $this->displayContract->display_category($getcategory);
+      $textcategory = $this->displayContract->transformCategory($getcategory);
     }
     else {
       $textcategory = 'All';
     }
 
     if ($getpattern) {
-      $textpattern = $this->displayContract->display_pattern($getpattern);
+      $textpattern = $this->displayContract->transformPattern($getpattern);
     }
     else {
       $textpattern = 'All';
     }
 
     if ($getsalary) {
-      $textsalary = $this->displayContract->display_salary($getsalary);
+      $textsalary = $this->displayContract->transformSalary($getsalary);
     }
     else {
       $textsalary = 'All';
     }
 
     if ($getcontract) {
-      $textcontract = $this->displayContract->display_contract($getcontract);
+      $textcontract = $this->displayContract->transformContract($getcontract);
     }
     else {
       $textcontract = 'All';
