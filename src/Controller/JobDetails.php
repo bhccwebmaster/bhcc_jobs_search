@@ -63,10 +63,10 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
   public function content(Request $request) {
 
     // Retrieve job ID from query.
-    // $query_vars = $request->query->all();
     $job_id = $request->query->get('job_id');
 
-    // Call Tribepad search webservice with wsqueries passed as the queries token.
+    // Call Tribepad search webservice with wsqueries
+    // passed as the queries token.
     $ws_job = $this->wsData->call('tribepad_job_retrieve', 'get', ['jobID' => $job_id]);
 
     // Declare common error handling variables.
@@ -118,8 +118,6 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
       if ($ws_job_files) {
         $ws_job_file_array = [];
 
-        $file_count = count($ws_job_files);
-
         if ($ws_job['job']['files']['file']['0']) {
           $ws_job_file_array = ($ws_job['job']['files']['file']);
         }
@@ -153,6 +151,20 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
 
     $search_form = $this->formBuilder()->getForm('\Drupal\bhcc_jobs_search\Form\SearchAgainForm');
 
+    // Preset allowed html tags array.
+    $allowed_tags = [
+      'iframe',
+      'a',
+      'html',
+      'p',
+      'strong',
+      'br',
+      'img',
+      'em',
+      'ul',
+      'li',
+      'ol',
+    ];
     // Return values to template.
     return [
       '#theme' => 'job_details',
@@ -171,19 +183,19 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
       '#location' => $ws_job_location,
       '#package' => [
         '#markup' => $ws_job_package_description,
-        '#allowed_tags' => ['iframe', 'a', 'html', 'p', 'strong', 'br', 'img', 'em', 'ul', 'li', 'ol'],
+        '#allowed_tags' => $allowed_tags,
       ],
       '#introduction' => [
         '#markup' => $ws_job_job_introduction,
-        '#allowed_tags' => ['iframe', 'a', 'html', 'p', 'strong', 'br', 'img', 'em', 'ul', 'li', 'ol'],
+        '#allowed_tags' => $allowed_tags,
       ],
       '#additionalinfo' => [
         '#markup' => $ws_job_additional_information,
-        '#allowed_tags' => ['iframe', 'a', 'html', 'p', 'strong', 'br', 'img', 'em', 'ul', 'li', 'ol'],
+        '#allowed_tags' => $allowed_tags,
       ],
       '#companyinfo' => [
         '#markup' => $ws_job_company_information,
-        '#allowed_tags' => ['iframe', 'a', 'html', 'p', 'strong', 'br', 'img', 'em', 'ul', 'li', 'ol'],
+        '#allowed_tags' => $allowed_tags,
       ],
       '#jobID' => $job_id,
       '#modulepath' => $module_path,

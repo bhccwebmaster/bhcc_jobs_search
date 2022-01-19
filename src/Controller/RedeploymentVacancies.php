@@ -11,7 +11,7 @@ use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- * RedeploymentVacancies Controller.
+ * Redeployment Vacancies Controller.
  */
 class RedeploymentVacancies extends ControllerBase implements ContainerInjectionInterface {
 
@@ -88,10 +88,12 @@ class RedeploymentVacancies extends ControllerBase implements ContainerInjection
     unset($query_vars['pageNum']);
     $wsqueries = '&include_custom_fields=1&region_id=56&view_mode[0]=1&view_mode[1]=3&' . $build_query;
 
-    // Call Tribepad search webservice with URL paramters passed as the queries token.
+    // Call Tribepad search webservice with URL paramters
+    // passed as the queries token.
     $ws_search = $this->wsData->call('tribepad_search_', 'get', ['queries' => $wsqueries]);
 
-    // Create variable that will contain the number of jobs returned or error message.
+    // Create variable that will contain the number of jobs returned
+    // or error message.
     $ws_search_result = '';
 
     // Create array that will contain the results of the search.
@@ -141,7 +143,8 @@ class RedeploymentVacancies extends ControllerBase implements ContainerInjection
       elseif ($ws_search_total_jobs == 0) {
         $ws_search_result = 'Zero';
       }
-      // If the web service doesn't return a jobs number, display an error message.
+      // If the web service doesn't return a jobs number,
+      // display an error message.
       else {
         $ws_search_result = 'Error';
       }
