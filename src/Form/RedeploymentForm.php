@@ -36,7 +36,7 @@ class RedeploymentForm extends FormBase implements ContainerInjectionInterface {
    */
   public static function create(ContainerInterface $container) {
     return new static(
-      $container->get('$this->wsData')
+      $container->get('wsdata')
     );
   }
 
