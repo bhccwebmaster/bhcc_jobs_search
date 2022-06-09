@@ -5,7 +5,7 @@
 (function($) {
 
 	$(document).ready(function() {
-		
+
 	  var markers = [
 	    {
 	      "longitude": parseFloat(drupalSettings.maps.items.longitude),
@@ -61,39 +61,48 @@
 
 	  // Hide all popups when you click anywhere on the page.
 	  $('html').on('click', function(event) {
-		if (event.target.classList.contains('marker')) {
-		  return;
-		}
+      if (event.target.classList.contains('marker')) {
+        return;
+      }
 
-		var elements = document.getElementsByClassName('popup');
-		for (var i = 0; i < elements.length; i++) {
-		  elements[i].classList.add("hidden");
-		}
+      var elements = document.getElementsByClassName('popup');
+      for (var i = 0; i < elements.length; i++) {
+        elements[i].classList.add("hidden");
+      }
 	  });
-	  
+
 	  $('.ol-zoom-in').append( '<span class="sr-only">Zoom In</span>' );
-      $('.ol-zoom-out').append( '<span class="sr-only">Zoom Out</span>' );
+    $('.ol-zoom-out').append( '<span class="sr-only">Zoom Out</span>' );
 
 	  // Open the popup when you click the marker.
 	  $('.marker').on('click', function(evt) {
-		var element = document.getElementById('popup-'+evt.target.getAttribute('data-id'));
-		element.classList.remove("hidden");
+      var element = document.getElementById('popup-'+evt.target.getAttribute('data-id'));
+      element.classList.remove("hidden");
 	  });
 	    // Resize map
+
+    const mapElement = $("#map");
 	  $( "#resize-map" ).click(function() {
-		if ($( "#map" ).hasClass( "ol-map-small" )) {
-		  $("#map").css("height", "400px");
-		  $("#map").removeClass( "ol-map-small");
-		  $("#map").addClass( "ol-map-large");
-		  $(this).html("<span class='fas fa-compress-arrows-alt'></span> <button>Smaller map</button>");
-		  map.updateSize();
-		} else if ($( "#map" ).hasClass( "ol-map-large" )) {
-		  $("#map").css("height", "200px");
-		  $("#map").removeClass( "ol-map-large");
-		  $("#map").addClass( "ol-map-small");
-		  $(this).html("<span class='fas fa-expand-arrows-alt'></span> <button>Larger map</button>");
-		  map.updateSize();		
-		}
+
+      if (mapElement.hasClass( "ol-map-small" )) {
+        mapElement.css("height", "400px");
+        mapElement.removeClass( "ol-map-small");
+        mapElement.addClass( "ol-map-large");
+
+        let span = $(this).find('span').removeClass('fa-expand-arrows-alt').addClass('fa-compress-arrows-alt');
+        $(this).html('Smaller map').prepend(span);
+
+        map.updateSize();
+      } else if (mapElement.hasClass( "ol-map-large" )) {
+        mapElement.css("height", "200px");
+        mapElement.removeClass( "ol-map-large");
+        mapElement.addClass( "ol-map-small");
+
+        let span = $(this).find('span').removeClass('fa-compress-arrows-alt').addClass('fa-expand-arrows-alt');
+        $(this).html('Larger map').prepend(span);
+        map.updateSize();
+      }
+
 	  });
 	});
 }) (jQuery);
