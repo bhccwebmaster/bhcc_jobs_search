@@ -74,7 +74,7 @@ class SearchAgainForm extends FormBase implements ContainerInjectionInterface {
         '#title' => $this->t('Keyword / job reference'),
         '#type' => 'textfield',
         '#size' => 25,
-        '#default_value' => $query_vars['keywords'],
+        '#default_value' => $query_vars['keywords'] ?? NULL,
       ];
 
       // Extract Job Categories from wscall.
@@ -102,7 +102,7 @@ class SearchAgainForm extends FormBase implements ContainerInjectionInterface {
         '#options' => $form['job_category_options']['#value'],
         '#empty_option' => $this->t('Please select'),
         '#empty_value' => '',
-        '#default_value' => $query_vars['category'],
+        '#default_value' => $query_vars['category'] ?? NULL,
       ];
 
       // Extract Working Hours from wscall.
@@ -130,7 +130,7 @@ class SearchAgainForm extends FormBase implements ContainerInjectionInterface {
         '#options' => $form['working_hours_options']['#value'],
         '#empty_option' => $this->t('Please select'),
         '#empty_value' => '',
-        '#default_value' => $query_vars['custom_fields'][0]['value'],
+        '#default_value' => $query_vars['custom_fields'][0]['value'] ?? NULL,
       ];
 
       // Extract Salary Range from wscall.
@@ -158,7 +158,7 @@ class SearchAgainForm extends FormBase implements ContainerInjectionInterface {
         '#options' => $form['salary_range_options']['#value'],
         '#empty_option' => $this->t('Please select'),
         '#empty_value' => '',
-        '#default_value' => $query_vars['custom_fields'][1]['value'],
+        '#default_value' => $query_vars['custom_fields'][1]['value'] ?? NULL,
       ];
 
       // Extract Job Types from wscall.
@@ -184,7 +184,7 @@ class SearchAgainForm extends FormBase implements ContainerInjectionInterface {
         '#options' => $form['contract_type_options']['#value'],
         '#empty_option' => $this->t('Please select'),
         '#empty_value' => '',
-        '#default_value' => $query_vars['job_type'],
+        '#default_value' => $query_vars['job_type'] ?? NULL,
       ];
 
       $form['submit'] = [
