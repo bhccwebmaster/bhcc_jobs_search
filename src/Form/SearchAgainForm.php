@@ -52,6 +52,9 @@ class SearchAgainForm extends FormBase implements ContainerInjectionInterface {
    */
   public function buildForm(array $form, FormStateInterface $form_state) {
 
+    // Get query string.
+    $query_vars = $this->getRequest()->query->all();
+
     // Call tribepad_option_values webservice.
     $ws_options = $this->wsData->call('tribepad_option_values', 'get');
 
@@ -64,11 +67,14 @@ class SearchAgainForm extends FormBase implements ContainerInjectionInterface {
         '#value' => $this->t('Search jobs'),
       ];
 
+      // category=1&custom_fields%5B0%5D%5Bid%5D=13&custom_fields%5B0%5D%5Bvalue%5D=15&custom_fields%5B1%5D%5
+
       // Keyword as free text input.
       $form['keyword'] = [
         '#title' => $this->t('Keyword / job reference'),
         '#type' => 'textfield',
         '#size' => 25,
+        '#default_value' => $query_vars['keywords'],
       ];
 
       // Extract Job Categories from wscall.
@@ -96,6 +102,7 @@ class SearchAgainForm extends FormBase implements ContainerInjectionInterface {
         '#options' => $form['job_category_options']['#value'],
         '#empty_option' => $this->t('Please select'),
         '#empty_value' => '',
+        '#default_value' => $query_vars['category'],
       ];
 
       // Extract Working Hours from wscall.
@@ -123,6 +130,7 @@ class SearchAgainForm extends FormBase implements ContainerInjectionInterface {
         '#options' => $form['working_hours_options']['#value'],
         '#empty_option' => $this->t('Please select'),
         '#empty_value' => '',
+        '#default_value' => $query_vars['custom_fields'][0]['value'],
       ];
 
       // Extract Salary Range from wscall.
@@ -150,6 +158,7 @@ class SearchAgainForm extends FormBase implements ContainerInjectionInterface {
         '#options' => $form['salary_range_options']['#value'],
         '#empty_option' => $this->t('Please select'),
         '#empty_value' => '',
+        '#default_value' => $query_vars['custom_fields'][1]['value'],
       ];
 
       // Extract Job Types from wscall.
@@ -175,6 +184,7 @@ class SearchAgainForm extends FormBase implements ContainerInjectionInterface {
         '#options' => $form['contract_type_options']['#value'],
         '#empty_option' => $this->t('Please select'),
         '#empty_value' => '',
+        '#default_value' => $query_vars['job_type'],
       ];
 
       $form['submit'] = [
