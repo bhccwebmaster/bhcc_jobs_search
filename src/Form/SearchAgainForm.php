@@ -203,6 +203,10 @@ class SearchAgainForm extends FormBase implements ContainerInjectionInterface {
       ];
     }
 
+    // Vary cache by url query arguments.
+    // Required so anon users get updates to the search block.
+    $form['#cache']['contexts'][] = 'url.query_args';
+
     return $form;
 
   }
