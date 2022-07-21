@@ -3,7 +3,7 @@
 namespace Drupal\bhcc_jobs_search\Plugin\Block;
 
 use Drupal\Core\Form\FormBuilderInterface;
-use Drupal\Core\Block\Blockbase;
+use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
