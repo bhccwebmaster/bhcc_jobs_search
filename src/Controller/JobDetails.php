@@ -76,7 +76,8 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
 
     // Retrieve tokens.
     if ($ws_job) {
-      $module_path = drupal_get_path('module', 'bhcc_jobs_search');
+      //$module_path = drupal_get_path('module', 'bhcc_jobs_search');
+      $module_path = \Drupal::service('extension.list.module')->getPath('bhcc_jobs_search');
       $ws_job_returned = TRUE;
       $ws_job_job_title = html_entity_decode($ws_job['job']['job_title']);
       $ws_job_job_reference = html_entity_decode($ws_job['job']['reference']);
