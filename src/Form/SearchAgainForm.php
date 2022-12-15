@@ -67,8 +67,7 @@ class SearchAgainForm extends FormBase implements ContainerInjectionInterface {
         '#value' => $this->t('Search jobs'),
       ];
 
-      // category=1&custom_fields%5B0%5D%5Bid%5D=13&custom_fields%5B0%5D%5Bvalue%5D=15&custom_fields%5B1%5D%5
-
+      // category=1&custom_fields%5B0%5D%5Bid%5D=13&custom_fields%5B0%5D%5Bvalue%5D=15&custom_fields%5B1%5D%5.
       // Keyword as free text input.
       $form['keyword'] = [
         '#title' => $this->t('Keyword / job reference'),
