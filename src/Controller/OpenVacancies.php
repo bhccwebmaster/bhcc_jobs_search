@@ -79,7 +79,7 @@ class OpenVacancies extends ControllerBase implements ContainerInjectionInterfac
 
     // Add 1 to Drupal page number for Triepad (Drupal indexes from 0).
     if (!empty($query_vars['page'])) {
-      $query_vars['pageNum'] = $query_vars['page'] + 1;
+      $query_vars['pageNum'] = (int) $query_vars['page'] + 1;
       unset($query_vars['page']);
     }
 

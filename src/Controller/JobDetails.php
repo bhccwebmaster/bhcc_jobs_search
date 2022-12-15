@@ -118,7 +118,7 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
       if ($ws_job_files) {
         $ws_job_file_array = [];
 
-        if ($ws_job['job']['files']['file']['0']) {
+        if (!empty($ws_job['job']['files']['file']['0'])) {
           $ws_job_file_array = ($ws_job['job']['files']['file']);
         }
         else {
@@ -168,43 +168,43 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
     // Return values to template.
     return [
       '#theme' => 'job_details',
-      '#returned' => $ws_job_returned,
-      '#title' => $ws_job_job_title,
-      '#reference' => $ws_job_job_reference,
-      '#positions' => $ws_job_positions,
-      '#contract' => $ws_job_contract,
-      '#salary' => $ws_job_salary,
-      '#hours' => $ws_job_hours,
-      '#posteddate' => $ws_job_posted_date,
-      '#closingdate' => $ws_job_closing_date,
-      '#category' => $ws_job_category,
-      '#organisation' => $ws_job_organisation,
-      '#directorate' => $ws_job_directorate,
-      '#location' => $ws_job_location,
+      '#returned' => $ws_job_returned ?? NULL,
+      '#title' => $ws_job_job_title ?? NULL,
+      '#reference' => $ws_job_job_reference ?? NULL,
+      '#positions' => $ws_job_positions ?? NULL,
+      '#contract' => $ws_job_contract ?? NULL,
+      '#salary' => $ws_job_salary ?? NULL,
+      '#hours' => $ws_job_hours ?? NULL,
+      '#posteddate' => $ws_job_posted_date ?? NULL,
+      '#closingdate' => $ws_job_closing_date ?? NULL,
+      '#category' => $ws_job_category ?? NULL,
+      '#organisation' => $ws_job_organisation ?? NULL,
+      '#directorate' => $ws_job_directorate ?? NULL,
+      '#location' => $ws_job_location ?? NULL,
       '#package' => [
-        '#markup' => $ws_job_package_description,
+        '#markup' => $ws_job_package_description ?? NULL,
         '#allowed_tags' => $allowed_tags,
       ],
       '#introduction' => [
-        '#markup' => $ws_job_job_introduction,
+        '#markup' => $ws_job_job_introduction ?? NULL,
         '#allowed_tags' => $allowed_tags,
       ],
       '#additionalinfo' => [
-        '#markup' => $ws_job_additional_information,
+        '#markup' => $ws_job_additional_information ?? NULL,
         '#allowed_tags' => $allowed_tags,
       ],
       '#companyinfo' => [
-        '#markup' => $ws_job_company_information,
+        '#markup' => $ws_job_company_information ?? NULL,
         '#allowed_tags' => $allowed_tags,
       ],
-      '#jobID' => $job_id,
-      '#modulepath' => $module_path,
-      '#error' => $ws_job_error,
-      '#logo' => $ws_job_logo,
-      '#mapref' => $ws_map_ref,
-      '#files' => $ws_files_array,
+      '#jobID' => $job_id ?? NULL,
+      '#modulepath' => $module_path ?? NULL,
+      '#error' => $ws_job_error ?? NULL,
+      '#logo' => $ws_job_logo ?? NULL,
+      '#mapref' => $ws_map_ref ?? NULL,
+      '#files' => $ws_files_array ?? NULL,
       '#hideapply' => $ws_job_hideapply ?? NULL,
-      '#form' => $search_form,
+      '#form' => $search_form ?? NULL,
       '#jobexpired' => $jobexpired ?? NULL,
     ];
   }
