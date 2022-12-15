@@ -4,6 +4,7 @@ namespace Drupal\bhcc_jobs_search\Controller;
 
 use Drupal\wsdata\WSDataService;
 use Drupal\bhcc_jobs_search\DisplayContract;
+use Drupal\Core\Extension\ModuleExtensionList;
 use Symfony\Component\HttpFoundation\Request;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
@@ -29,16 +30,26 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
   protected $displayContract;
 
   /**
+   * Module extension list service.
+   *
+   * @var Drupal\Core\Extension\ModuleExtensionList
+   */
+  protected $moduleExtensionList;
+
+  /**
    * Constructor.
    *
    * @param \Drupal\wsdata\WSDataService $ws_data
    *   WS data service.
    * @param \Drupal\bhcc_jobs_search\DisplayContract $display_contract
    *   Display contract service.
+   * @param \Drupal\Core\Extension\ModuleExtensionList $module_extension_list
+   *   Module exension list service.
    */
-  public function __construct(WSDataService $ws_data, DisplayContract $display_contract) {
+  public function __construct(WSDataService $ws_data, DisplayContract $display_contract, ModuleExtensionList $module_extension_list) {
     $this->wsData = $ws_data;
     $this->displayContract = $display_contract;
+    $this->moduleExtensionList = $module_extension_list;
   }
 
   /**
@@ -48,6 +59,7 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
     return new static(
       $container->get('wsdata'),
       $container->get('bhcc_jobs_search.display_contract'),
+      $container->get('extension.list.module'),
     );
   }
 
@@ -76,7 +88,11 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
 
     // Retrieve tokens.
     if ($ws_job) {
-      $module_path = \Drupal::service('extension.list.module')->getPath('bhcc_jobs_search');
+
+      // Try to clean up responses that are empty arrays.
+      $this->filterBlankValues($ws_job['job']);
+
+      $module_path = $this->moduleExtensionList->getPath('bhcc_jobs_search');
       $ws_job_returned = TRUE;
       $ws_job_job_title = html_entity_decode($ws_job['job']['job_title']);
       $ws_job_job_reference = html_entity_decode($ws_job['job']['reference']);
@@ -126,9 +142,10 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
         }
 
         foreach ($ws_job_file_array as $value) {
+          $this->filterBlankValues($value);
           $ws_files_array[] = [
             'url' => html_entity_decode($value['url']),
-            'filename' => html_entity_decode($value['description']),
+            'filename' => html_entity_decode(!empty($value['description']) ? $value['description'] : $value['url']),
           ];
         };
       }
@@ -207,6 +224,23 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
       '#form' => $search_form ?? NULL,
       '#jobexpired' => $jobexpired ?? NULL,
     ];
+  }
+
+  /**
+   * Filter blank values.
+   *
+   * Try to clean up responses that are empty arrays,
+   * which Tribepad sends when a field is empty.
+   *
+   * @param array $arr
+   *   (By reference) Array o filter.
+   */
+  protected function filterBlankValues(array &$arr) :void {
+    foreach ($arr as $key => $value) {
+      if ($value == [] || (empty($value) && $value !== 0)) {
+        $arr[$key] = '';
+      }
+    }
   }
 
 }
