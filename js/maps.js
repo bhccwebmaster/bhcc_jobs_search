@@ -79,30 +79,33 @@
       var element = document.getElementById('popup-'+evt.target.getAttribute('data-id'));
       element.classList.remove("hidden");
 	  });
-	    // Resize map
 
+    // Resize map.
     const mapElement = $("#map");
-	  $( "#resize-map" ).click(function() {
+    const expandMapButton = $( "#resize-map--expand");
+    const compressMapButton = $("#resize-map--compress");
 
-      if (mapElement.hasClass( "ol-map-small" )) {
-        mapElement.css("height", "400px");
-        mapElement.removeClass( "ol-map-small");
-        mapElement.addClass( "ol-map-large");
+    expandMapButton.click(function() {
 
-        let span = $(this).find('span').removeClass('fa-expand-arrows-alt').addClass('fa-compress-arrows-alt');
-        $(this).html('Smaller map').prepend(span);
+      mapElement.css("height", "400px");
+      mapElement.removeClass("ol-map-small");
+      mapElement.addClass("ol-map-large");
 
-        map.updateSize();
-      } else if (mapElement.hasClass( "ol-map-large" )) {
-        mapElement.css("height", "200px");
-        mapElement.removeClass( "ol-map-large");
-        mapElement.addClass( "ol-map-small");
+      $(this).addClass('hidden');
+      compressMapButton.removeClass('hidden');
 
-        let span = $(this).find('span').removeClass('fa-compress-arrows-alt').addClass('fa-expand-arrows-alt');
-        $(this).html('Larger map').prepend(span);
-        map.updateSize();
-      }
-
+      map.updateSize();
 	  });
+
+    compressMapButton.click(function() {
+      mapElement.css("height", "200px");
+      mapElement.removeClass("ol-map-large");
+      mapElement.addClass("ol-map-small");
+
+      $(this).addClass('hidden');
+      expandMapButton.removeClass('hidden');
+
+      map.updateSize();
+    });
 	});
 }) (jQuery);
