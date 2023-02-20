@@ -111,7 +111,7 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
       $ws_job_job_introduction = html_entity_decode($ws_job['job']['summary_external']);
       $ws_job_additional_information = html_entity_decode($ws_job['job']['ideal_candidate']);
       $ws_job_company_information = html_entity_decode($ws_job['job']['about_company']);
-      $ws_job_logo = html_entity_decode($ws_job['job']['media']['logo']['url'] ?? NULL);
+      $ws_job_logo = html_entity_decode($ws_job['job']['media']['logo']['url'] ?? '');
 
       // Generate map references.
       $ws_job_lon = $ws_job['job']['location_lon'];
