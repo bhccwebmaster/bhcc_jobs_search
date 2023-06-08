@@ -9,6 +9,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Job details controller.
@@ -76,6 +78,11 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
 
     // Retrieve job ID from query.
     $job_id = $request->query->get('job_id');
+
+    // Check if the job_id is in query string if not return a 404.
+    if (!$job_id) {
+      throw new NotFoundHttpException();
+    }
 
     // Call Tribepad search webservice with wsqueries
     // passed as the queries token.
