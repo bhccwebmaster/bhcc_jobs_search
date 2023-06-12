@@ -87,6 +87,11 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
     // passed as the queries token.
     $ws_job = $this->wsData->call('tribepad_job_retrieve', 'get', ['jobID' => $job_id]);
 
+    // Also trigger 404 if no job found.
+    if (empty($ws_job)) {
+      throw new NotFoundHttpException();
+    }
+
     // Declare common error handling variables.
     $ws_job_error = '';
     $ws_job_returned = FALSE;
