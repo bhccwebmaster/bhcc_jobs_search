@@ -3,8 +3,8 @@
 namespace Drupal\bhcc_jobs_search\EventSubscriber;
 
 use Drupal\Core\Routing\RouteMatchInterface;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Drupal\localgov_core\Event\PageHeaderDisplayEvent;
+use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**
  * Set page title.

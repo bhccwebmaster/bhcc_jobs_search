@@ -2,13 +2,13 @@
 
 namespace Drupal\bhcc_jobs_search\Controller;
 
-use Drupal\wsdata\WSDataService;
 use Drupal\bhcc_jobs_search\DisplayContract;
-use Drupal\Core\Pager\PagerManagerInterface;
-use Symfony\Component\HttpFoundation\Request;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
+use Drupal\Core\Pager\PagerManagerInterface;
+use Drupal\wsdata\WSDataService;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Open Vacancies Controller.

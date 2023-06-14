@@ -2,12 +2,12 @@
 
 namespace Drupal\bhcc_jobs_search\Controller;
 
-use Drupal\wsdata\WSDataService;
 use Drupal\bhcc_jobs_search\DisplayContract;
-use Symfony\Component\HttpFoundation\Request;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
+use Drupal\wsdata\WSDataService;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Schools vacancy bulletin controller.

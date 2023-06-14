@@ -3,11 +3,11 @@
 namespace Drupal\bhcc_jobs_search\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
-use Drupal\wsdata\WSDataService;
-use Drupal\Core\Messenger\MessengerInterface;
-use Symfony\Component\HttpFoundation\Request;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
+use Drupal\Core\Messenger\MessengerInterface;
+use Drupal\wsdata\WSDataService;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Job alert unsubscribe controller.
