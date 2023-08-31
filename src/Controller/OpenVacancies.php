@@ -106,7 +106,7 @@ class OpenVacancies extends ControllerBase implements ContainerInjectionInterfac
     if ($ws_search) {
 
       // Store total jobs from summary as variable.
-      $ws_search_total_jobs = $ws_search['summary']['total_jobs'];
+      $ws_search_total_jobs = $ws_search['summary']['total_jobs'] ?? NULL;
 
       // If jobs are returned, extract data as tokens for template.
       if ($ws_search_total_jobs) {
