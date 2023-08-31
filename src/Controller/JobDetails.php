@@ -140,7 +140,7 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
       }
 
       // Retrieve files.
-      $ws_job_files = ($ws_job['job']['files']);
+      $ws_job_files = ($ws_job['job']['files']) ?? null;
 
       if ($ws_job_files) {
         $ws_job_file_array = [];
