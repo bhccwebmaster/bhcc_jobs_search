@@ -15,7 +15,7 @@
 
 
 	<div class="row"><!-- JOBS SEARCH  -->
-		<section class="col-sm-8 clearfix job-details">
+		<section class="col-sm-8 job-details">
 			{% if returned == true %}
 				<h2>{{title}}</h2>
 				<p class="job-details--posted">Posted on {{posteddate}}</p>
@@ -24,7 +24,7 @@
 						<ul class="icon-list">
 						{% if directorate != 'BHCC: External' %}
 							<li><span class="fas fa-users"><span class="sr-only">Directorate</span></span>{{directorate}}</li>
-						{% endif %}			
+						{% endif %}
 							<li><span class="fas fa-map-marker-alt"><span class="sr-only">Location</span></span>{{location}}</li>
 							<li><span class="fas fa-pound-sign"><span class="sr-only">Salary</span></span>{{salary}}</li>
 							<li><span class="fas fa-clock"><span class="sr-only">Contract</span></span>{{contract}}</li>
@@ -38,7 +38,7 @@
 					<div class="col-md-5">
 						{% if hideapply != 'hide' %}
 							<a href="https://recruitment.orbispartnership.co.uk/members/index.php?j={{jobID}}" class="button form-submit btn-external" target="_blank" rel="external noopener noreferrer" aria-label="Opens in new window"><span>Apply</span></a>
-						{% endif %}						
+						{% endif %}
 					</div>
 				</div>
 				<div id="map-wrapper">
@@ -89,17 +89,17 @@
 								<td>Directorate</td>
 								<td>{{directorate}}</td>
 							</tr>
-							{% endif %}		
+							{% endif %}
 						</tbody>
 					</table>
 				</div>
 				<div class="row">
 					<div class="col-sm-10">
-						<h3>Job introduction</h3> 
+						<h3>Job introduction</h3>
 						<p>{{package}}</p>
-						<h3>About the role</h3> 
+						<h3>About the role</h3>
 						<p>{{introduction}}</p>
-						<h3>Additional information</h3> 
+						<h3>Additional information</h3>
 						<p>{{additionalinfo}}</p>
 						<h3>Company information</h3>
 						<p>{{companyinfo}}</p>
@@ -124,7 +124,7 @@
 					<div class="col-sm-5">
 						{% if hideapply != 'hide' %}
 							<a href="https://recruitment.orbispartnership.co.uk/members/index.php?j={{jobID}}" class="button form-submit btn-next"><span>Apply</span></a>
-						{% endif %}		
+						{% endif %}
 					</div>
 					<div class="col-sm-5">
 					</div>

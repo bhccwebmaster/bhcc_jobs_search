@@ -13,7 +13,7 @@
 		<p class="subheader">Job opportunities at Brighton & Hove City Council, including vacancies in social work and education.</p>
 	</header>
 
-	
+
 	<div class="row">
 		<section class="col-sm-8">
 			{% if jobsfound %}
@@ -29,7 +29,7 @@
 			{% endif %}
 			{% if results %}
 				{% for result in results %}
-					<article class="directory-result clearfix">
+					<article class="directory-result">
 						<h2><a href="/jobs/job-details?job_id={{result.job_id}}">{{result.job_title}}</a></h2>
 						<ul>
 						{% if result.directorate != 'BHCC: External' %}
