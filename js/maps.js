@@ -12,7 +12,7 @@
 
     // Initiate the map with no markers.
     var map = new ol.Map({
-      target: 'map', // ID of the div to target.
+      target: 'bhcc-jobs-map', // ID of the div to target.
       controls: ol.control.defaults({
         attribution: false // Turn off information panel at bottom right of map.
       }),
@@ -78,10 +78,7 @@
     });
     // Resize map
 
-    const mapElement = $("#map");
-    $('#map').css({
-      border: '1px solid green'
-    });
+    const mapElement = $("#bhcc-jobs-map");
     $("#resize-map").click(function() {
 
       if (mapElement.hasClass("ol-map-small")) {
