@@ -129,14 +129,32 @@ class OpenVacancies extends ControllerBase implements ContainerInjectionInterfac
           if (!$value['evergreen']) {
             $process_apply_date = date_format(date_create($value['expiry_date']), "j F Y");
           }
+
+          // Make sure each value that comes back is a string.
+          // Sometimes if there is no data, Tribepad sends back an empty array.
+          // @see https://github.com/bhccwebmaster/bhcclocalgov/issues/2018
+          $normalise_keys = [
+            'job_id',
+            'job_title',
+            'business_unit',
+            'location_city',
+            'salaryDisplay',
+            'job_type',
+            'open_date',
+          ];
+          foreach ($value as $key => &$normalised_value) {
+            if (in_array($key, $normalise_keys) && is_array($normalised_value)) {
+              $normalised_value = reset($normalised_value);
+            }
+          }
           $ws_search_result_array[] = [
-            'job_id' => html_entity_decode($value['job_id']),
-            'job_title' => html_entity_decode($value['job_title']),
-            'directorate' => trim(html_entity_decode($value['business_unit'])),
-            'location' => html_entity_decode($value['location_city']),
-            'salary' => html_entity_decode($value['salaryDisplay']),
+            'job_id' => html_entity_decode($value['job_id'] ?? ''),
+            'job_title' => html_entity_decode($value['job_title'] ?? ''),
+            'directorate' => trim(html_entity_decode($value['business_unit'] ?? '')),
+            'location' => html_entity_decode($value['location_city'] ?? ''),
+            'salary' => html_entity_decode($value['salaryDisplay'] ?? ''),
             // Use the display contract service to convert type code into text.
-            'contract' => html_entity_decode($this->displayContract->transformContract($value['job_type'])),
+            'contract' => html_entity_decode($this->displayContract->transformContract($value['job_type'] ?? '')),
             'apply' => $process_apply_date,
             'posted' => date_format(date_create($value['open_date']), "j F Y"),
           ];
