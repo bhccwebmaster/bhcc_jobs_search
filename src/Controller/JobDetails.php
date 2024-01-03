@@ -196,8 +196,8 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
     // Return values to template.
     return [
       '#theme' => 'job_details',
-      '#returned' => $ws_job_returned ?? NULL,
-      '#title' => $ws_job_job_title ?? NULL,
+      '#returned' => $ws_job_returned,
+      '#title' => $ws_job_job_title,
       '#reference' => $ws_job_job_reference ?? NULL,
       '#positions' => $ws_job_positions ?? NULL,
       '#contract' => $ws_job_contract ?? NULL,
@@ -225,14 +225,14 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
         '#markup' => $ws_job_company_information ?? NULL,
         '#allowed_tags' => $allowed_tags,
       ],
-      '#jobID' => $job_id ?? NULL,
+      '#jobID' => $job_id,
       '#modulepath' => $module_path ?? NULL,
-      '#error' => $ws_job_error ?? NULL,
+      '#error' => $ws_job_error,
       '#logo' => $ws_job_logo ?? NULL,
       '#mapref' => $ws_map_ref ?? NULL,
-      '#files' => $ws_files_array ?? NULL,
+      '#files' => $ws_files_array,
       '#hideapply' => $ws_job_hideapply ?? NULL,
-      '#form' => $search_form ?? NULL,
+      '#form' => $search_form,
       '#jobexpired' => $jobexpired ?? NULL,
     ];
   }
