@@ -74,6 +74,9 @@ class OpenVacancies extends ControllerBase implements ContainerInjectionInterfac
    */
   public function content(Request $request) {
 
+    // The number of jobs returned.
+    $ws_search_total_jobs = '';
+
     // Get query string.
     $query_vars = $request->query->all();
 

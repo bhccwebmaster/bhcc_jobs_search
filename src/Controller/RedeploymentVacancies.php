@@ -74,6 +74,9 @@ class RedeploymentVacancies extends ControllerBase implements ContainerInjection
    */
   public function content(Request $request) {
 
+    // The number of jobs returned.
+    $ws_search_total_jobs = '';
+
     // Get query string.
     $query_vars = $request->query->all();
 
