@@ -18,6 +18,13 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 class JobAlertForm extends FormBase implements ContainerInjectionInterface {
 
   /**
+   * Holds arrays of query parameters.
+   *
+   * @var array
+   */
+  private $queryVars = [];
+
+  /**
    * WS Data service.
    *
    * @var Drupal\wsdata\WSDataService
@@ -101,26 +108,26 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
     $getsalary = '';
 
     // Get query string.
-    $query_vars = $this->getRequest()->query->all();
+    $queryVars = $this->getRequest()->query->all();
 
-    if (isset($query_vars['category'])) {
-      $getcategory = trim(HTML::escape($query_vars['category']));
+    if (isset($queryVars['category'])) {
+      $getcategory = trim(HTML::escape($queryVars['category']));
     }
 
-    if (isset($query_vars['job_type'])) {
-      $getcontract = trim(HTML::escape($query_vars['job_type']));
+    if (isset($queryVars['job_type'])) {
+      $getcontract = trim(HTML::escape($queryVars['job_type']));
     }
 
-    if (isset($query_vars['keywords'])) {
-      $getkeywords = trim(HTML::escape($query_vars['keywords']));
+    if (isset($queryVars['keywords'])) {
+      $getkeywords = trim(HTML::escape($queryVars['keywords']));
     }
 
-    if (isset($query_vars['custom_fields']['0']['value'])) {
-      $getpattern = trim(HTML::escape($query_vars['custom_fields']['0']['value']));
+    if (isset($queryVars['custom_fields']['0']['value'])) {
+      $getpattern = trim(HTML::escape($queryVars['custom_fields']['0']['value']));
     }
 
-    if (isset($query_vars['custom_fields']['1']['value'])) {
-      $getsalary = trim(HTML::escape($query_vars['custom_fields']['1']['value']));
+    if (isset($queryVars['custom_fields']['1']['value'])) {
+      $getsalary = trim(HTML::escape($queryVars['custom_fields']['1']['value']));
     }
 
     $textcategory = '';
@@ -267,24 +274,24 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
     $insertpattern = '';
     $insertsalary = '';
 
-    if (isset($query_vars['category'])) {
-      $insertcategory = trim(HTML::escape($query_vars['category']));
+    if (isset($queryVars['category'])) {
+      $insertcategory = trim(HTML::escape($queryVars['category']));
     }
 
-    if (isset($query_vars['job_type'])) {
-      $insertcontract = trim(HTML::escape($query_vars['job_type']));
+    if (isset($queryVars['job_type'])) {
+      $insertcontract = trim(HTML::escape($queryVars['job_type']));
     }
 
-    if (isset($query_vars['keywords'])) {
-      $insertkeywords = trim(HTML::escape($query_vars['keywords']));
+    if (isset($queryVars['keywords'])) {
+      $insertkeywords = trim(HTML::escape($queryVars['keywords']));
     }
 
-    if (isset($query_vars['custom_fields']['0']['value'])) {
-      $insertpattern = trim(HTML::escape($query_vars['custom_fields']['0']['value']));
+    if (isset($queryVars['custom_fields']['0']['value'])) {
+      $insertpattern = trim(HTML::escape($queryVars['custom_fields']['0']['value']));
     }
 
-    if (isset($query_vars['custom_fields']['1']['value'])) {
-      $insertsalary = trim(HTML::escape($query_vars['custom_fields']['1']['value']));
+    if (isset($queryVars['custom_fields']['1']['value'])) {
+      $insertsalary = trim(HTML::escape($queryVars['custom_fields']['1']['value']));
     }
 
     $insertdata = [
