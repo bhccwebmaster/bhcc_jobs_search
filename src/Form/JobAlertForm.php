@@ -264,6 +264,9 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
    */
   public function submitForm(array &$form, FormStateInterface $form_state) {
 
+    // Get query string.
+    $this->queryVars = $this->getRequest()->query->all();
+    
     $insertemail = trim(HTML::escape($form_state->getValue('email')));
     $insertfrequency = $form_state->getValue('frequency');
 
