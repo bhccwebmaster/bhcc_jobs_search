@@ -18,13 +18,6 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 class JobAlertForm extends FormBase implements ContainerInjectionInterface {
 
   /**
-   * Holds arrays of query parameters.
-   *
-   * @var array
-   */
-  private $queryVars = [];
-
-  /**
    * WS Data service.
    *
    * @var Drupal\wsdata\WSDataService
@@ -108,26 +101,26 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
     $getsalary = '';
 
     // Get query string.
-    $this->queryVars = $this->getRequest()->query->all();
+    $queryVars = $this->getRequest()->query->all();
 
-    if (isset($this->queryVars['category'])) {
-      $getcategory = trim(HTML::escape($this->queryVars['category']));
+    if (isset($queryVars['category'])) {
+      $getcategory = trim(HTML::escape($queryVars['category']));
     }
 
-    if (isset($this->queryVars['job_type'])) {
-      $getcontract = trim(HTML::escape($this->queryVars['job_type']));
+    if (isset($queryVars['job_type'])) {
+      $getcontract = trim(HTML::escape($queryVars['job_type']));
     }
 
-    if (isset($this->queryVars['keywords'])) {
-      $getkeywords = trim(HTML::escape($this->queryVars['keywords']));
+    if (isset($queryVars['keywords'])) {
+      $getkeywords = trim(HTML::escape($queryVars['keywords']));
     }
 
-    if (isset($this->queryVars['custom_fields']['0']['value'])) {
-      $getpattern = trim(HTML::escape($this->queryVars['custom_fields']['0']['value']));
+    if (isset($queryVars['custom_fields']['0']['value'])) {
+      $getpattern = trim(HTML::escape($queryVars['custom_fields']['0']['value']));
     }
 
-    if (isset($this->queryVars['custom_fields']['1']['value'])) {
-      $getsalary = trim(HTML::escape($this->queryVars['custom_fields']['1']['value']));
+    if (isset($queryVars['custom_fields']['1']['value'])) {
+      $getsalary = trim(HTML::escape($queryVars['custom_fields']['1']['value']));
     }
 
     $textcategory = '';
@@ -265,8 +258,8 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
   public function submitForm(array &$form, FormStateInterface $form_state) {
 
     // Get query string.
-    $this->queryVars = $this->getRequest()->query->all();
-    
+    $queryVars = $this->getRequest()->query->all();
+
     $insertemail = trim(HTML::escape($form_state->getValue('email')));
     $insertfrequency = $form_state->getValue('frequency');
 
@@ -277,24 +270,24 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
     $insertpattern = '';
     $insertsalary = '';
 
-    if (isset($this->queryVars['category'])) {
-      $insertcategory = trim(HTML::escape($this->queryVars['category']));
+    if (isset($queryVars['category'])) {
+      $insertcategory = trim(HTML::escape($queryVars['category']));
     }
 
-    if (isset($this->queryVars['job_type'])) {
-      $insertcontract = trim(HTML::escape($this->queryVars['job_type']));
+    if (isset($queryVars['job_type'])) {
+      $insertcontract = trim(HTML::escape($queryVars['job_type']));
     }
 
-    if (isset($this->queryVars['keywords'])) {
-      $insertkeywords = trim(HTML::escape($this->queryVars['keywords']));
+    if (isset($queryVars['keywords'])) {
+      $insertkeywords = trim(HTML::escape($queryVars['keywords']));
     }
 
-    if (isset($this->queryVars['custom_fields']['0']['value'])) {
-      $insertpattern = trim(HTML::escape($this->queryVars['custom_fields']['0']['value']));
+    if (isset($queryVars['custom_fields']['0']['value'])) {
+      $insertpattern = trim(HTML::escape($queryVars['custom_fields']['0']['value']));
     }
 
-    if (isset($this->queryVars['custom_fields']['1']['value'])) {
-      $insertsalary = trim(HTML::escape($this->queryVars['custom_fields']['1']['value']));
+    if (isset($queryVars['custom_fields']['1']['value'])) {
+      $insertsalary = trim(HTML::escape($queryVars['custom_fields']['1']['value']));
     }
 
     $insertdata = [
@@ -309,9 +302,9 @@ class JobAlertForm extends FormBase implements ContainerInjectionInterface {
 
     // Call Tribepad search webservice with URL paramters passed as
     // the queries token.
-    $ws_response = $this->wsData->call('boomi_insert', 'post', [], json_encode($insertdata, JSON_UNESCAPED_UNICODE));
+    // $ws_response = $this->wsData->call('boomi_insert', 'post', [], json_encode($insertdata, JSON_UNESCAPED_UNICODE));
 
-    $this->messenger->addStatus($ws_response['Response']);
+    //  $this->messenger->addStatus($ws_response['Response']);
 
   }
 
