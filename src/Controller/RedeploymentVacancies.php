@@ -123,7 +123,6 @@ class RedeploymentVacancies extends ControllerBase implements ContainerInjection
           $ws_search_result = $ws_search_total_jobs;
         }
 
-        $ws_search_jobs[2] = [];
         // Iterate over results regardless of number.
         foreach ($ws_search_jobs as $value) {
           $process_apply_date = '';
