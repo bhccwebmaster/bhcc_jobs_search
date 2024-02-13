@@ -106,7 +106,7 @@ class RedeploymentVacancies extends ControllerBase implements ContainerInjection
     if ($ws_search) {
 
       // Store total jobs from summary as variable.
-      $ws_search_total_jobs = $ws_search['summary']['total_jobs'];
+      $ws_search_total_jobs = $ws_search['summary']['total_jobs'] ?? NULL;
 
       // If jobs are returned, extract data as tokens for template.
       if ($ws_search_total_jobs) {
@@ -123,11 +123,31 @@ class RedeploymentVacancies extends ControllerBase implements ContainerInjection
           $ws_search_result = $ws_search_total_jobs;
         }
 
+        $ws_search_jobs[2] = [];
         // Iterate over results regardless of number.
         foreach ($ws_search_jobs as $value) {
           $process_apply_date = '';
           if (!$value['evergreen']) {
             $process_apply_date = date_format(date_create($value['expiry_date']), "j F Y");
+          }
+          // Make sure each value that comes back is a string.
+          // Sometimes if there is no data, Tribepad sends back an empty array.
+          // @see https://github.com/bhccwebmaster/bhcclocalgov/issues/2018
+          // and https://github.com/bhccwebmaster/bhcclocalgov/issues/2546
+          $normalise_keys = [
+            'job_id',
+            'job_title',
+            'business_unit',
+            'location_city',
+            'salaryDisplay',
+            'job_type',
+            'open_date',
+          ];
+
+          foreach ($value as $key => &$normalised_value) {
+            if (in_array($key, $normalise_keys) && is_array($normalised_value)) {
+              $normalised_value = reset($normalised_value);
+            }
           }
           $ws_search_result_array[] = [
             'job_id' => html_entity_decode($value['job_id'] ?? ''),
