@@ -123,14 +123,17 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
       $ws_job_additional_information = html_entity_decode($ws_job['job']['ideal_candidate']);
       $ws_job_company_information = html_entity_decode($ws_job['job']['about_company']);
       $ws_job_logo = html_entity_decode($ws_job['job']['media']['logo']['url'] ?? '');
+      $ws_show_map = html_entity_decode($ws_job['job']['show_map'] ?? '');
 
-      // Generate map references.
-      $ws_job_lon = $ws_job['job']['location_lon'];
-      $ws_job_lat = $ws_job['job']['location_lat'];
-      $ws_map_ref = [
-        'longitude' => $ws_job_lon,
-        'latitude' => $ws_job_lat,
-      ];
+      if ($ws_show_map == '1') {
+        // Generate map references.
+        $ws_job_lon = $ws_job['job']['location_lon'];
+        $ws_job_lat = $ws_job['job']['location_lat'];
+        $ws_map_ref = [
+          'longitude' => $ws_job_lon,
+          'latitude' => $ws_job_lat,
+        ];
+      }
 
       // Hide apply button.
       $ws_job_noapply = $ws_job['job']['no_apply'];
@@ -208,6 +211,7 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
       '#category' => $ws_job_category ?? NULL,
       '#organisation' => $ws_job_organisation ?? NULL,
       '#directorate' => $ws_job_directorate ?? NULL,
+      '#show_map' => $ws_show_map ?? NULL,
       '#location' => $ws_job_location ?? NULL,
       '#package' => [
         '#markup' => $ws_job_package_description ?? NULL,

@@ -48,6 +48,7 @@ function bhcc_jobs_search_theme($existing, $type, $theme, $path) {
         'category' => NULL,
         'organisation' => NULL,
         'directorate' => NULL,
+        'show_map' => NULL,
         'location' => NULL,
         'package' => NULL,
         'introduction' => NULL,
