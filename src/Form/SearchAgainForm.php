@@ -186,7 +186,11 @@ class SearchAgainForm extends FormBase implements ContainerInjectionInterface {
         '#default_value' => $query_vars['job_type'] ?? NULL,
       ];
 
-      $form['submit'] = [
+      $form['actions'] = [
+        '#type' => 'actions',
+      ]; 
+
+      $form['actions']['submit'] = [
         '#type' => 'submit',
         '#value' => 'Search',
         '#attributes' => ['class' => ['btn-search']],

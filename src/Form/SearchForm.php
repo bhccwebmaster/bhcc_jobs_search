@@ -173,7 +173,11 @@ class SearchForm extends FormBase implements ContainerInjectionInterface {
         '#empty_value' => '',
       ];
 
-      $form['submit'] = [
+      $form['actions'] = [
+        '#type' => 'actions',
+      ]; 
+
+      $form['actions']['submit'] = [
         '#type' => 'submit',
         '#value' => 'Search',
         '#attributes' => ['class' => ['btn-search']],
