@@ -188,7 +188,7 @@ class SearchAgainForm extends FormBase implements ContainerInjectionInterface {
 
       $form['actions'] = [
         '#type' => 'actions',
-      ]; 
+      ];
 
       $form['actions']['submit'] = [
         '#type' => 'submit',
