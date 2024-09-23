@@ -2,13 +2,13 @@
 
 namespace Drupal\bhcc_jobs_search\Form;
 
-use Drupal\bhcc_jobs_search\DisplayContract;
 use Drupal\Component\Utility\EmailValidatorInterface;
 use Drupal\Component\Utility\Html;
 use Drupal\Core\DependencyInjection\ContainerInjectionInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Messenger\MessengerInterface;
+use Drupal\bhcc_jobs_search\DisplayContract;
 use Drupal\wsdata\WSDataService;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
