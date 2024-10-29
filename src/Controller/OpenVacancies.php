@@ -188,6 +188,7 @@ class OpenVacancies extends ControllerBase implements ContainerInjectionInterfac
       $pager = [
         '#type' => 'pager',
         '#quantity' => 8,
+        '#pagination_heading_level' => 'h3',
       ];
     }
 
