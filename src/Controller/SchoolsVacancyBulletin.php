@@ -124,7 +124,7 @@ class SchoolsVacancyBulletin extends ControllerBase implements ContainerInjectio
             'salary' => html_entity_decode($value['custom_fields']['custom_field']['9']['custom_field_answer']),
             'expiry' => $value['expiry_date'],
           ];
-        };
+        }
         array_multisort(array_column($ws_search_result_array, 'expiry'), SORT_ASC, $ws_search_result_array);
 
       }

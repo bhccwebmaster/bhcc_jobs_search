@@ -159,7 +159,7 @@ class RedeploymentVacancies extends ControllerBase implements ContainerInjection
             'apply' => $process_apply_date,
             'posted' => date_format(date_create($value['open_date']), "j F Y"),
           ];
-        };
+        }
       }
       // If zero jobs are returned, display no jobs found message.
       elseif ($ws_search_total_jobs == 0) {

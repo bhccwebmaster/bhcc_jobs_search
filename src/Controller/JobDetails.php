@@ -161,7 +161,7 @@ class JobDetails extends ControllerBase implements ContainerInjectionInterface {
             'url' => html_entity_decode($value['url']),
             'filename' => html_entity_decode(!empty($value['description']) ? $value['description'] : $value['url']),
           ];
-        };
+        }
       }
 
       $todaymidnight = strtotime('today midnight');
