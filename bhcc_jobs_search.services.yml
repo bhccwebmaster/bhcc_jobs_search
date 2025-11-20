@@ -9,3 +9,7 @@ services:
     tags:
       - { name: 'event_subscriber' }
     arguments: ['@current_route_match']
+
+  Drupal\bhcc_jobs_search\Hook\ThemeHooks:
+    class: Drupal\bhcc_jobs_search\Hook\ThemeHooks
+    autowire: true
